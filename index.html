@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="丁泽一（milo）的产品与 AI 工程作品集：学伴小N、RMW的纸间云打印平台、Lexnote iPad AI 笔记、聆·Aidol 语音助手，以及 OceanBase seekdb 开源贡献。">
+<title>丁泽一 milo · 产品与 AI 工程作品集</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231d1d1f'/%3E%3Cpath d='M16 44V20h6l10 14 10-14h6v24h-6V30L34 44h-4L22 30v14z' fill='%23fff'/%3E%3Ccircle cx='50' cy='16' r='5' fill='%230071e3'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #f5f5f7;
+    --surface: rgba(255, 255, 255, 0.78);
+    --card: #ffffff;
+    --ink: #1d1d1f;
+    --sub: #515154;
+    --muted: #86868b;
+    --line: rgba(0, 0, 0, 0.08);
+    --accent: #0071e3;
+    --accent-soft: rgba(0, 113, 227, 0.1);
+    --warm: #b5563c;
+    --shadow: 0 20px 50px rgba(0, 0, 0, 0.06), 0 2px 8px rgba(0, 0, 0, 0.04);
+    --glass-border: rgba(255, 255, 255, 0.65);
+  }
+  html[data-theme="dark"] {
+    --bg: #0d0d10;
+    --surface: rgba(28, 28, 32, 0.78);
+    --card: #1a1a1f;
+    --ink: #f5f5f7;
+    --sub: #c7c7cc;
+    --muted: #8e8e93;
+    --line: rgba(255, 255, 255, 0.1);
+    --accent: #339af0;
+    --accent-soft: rgba(51, 154, 240, 0.16);
+    --shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    --glass-border: rgba(255, 255, 255, 0.08);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { max-width: 100%; overflow-x: clip; }
+  .hero > *, .os-card > *, .proj-card > *, .topbar-inner > *, .grid-3 > *, .method-steps > *, .stack-grid > * { min-width: 0; }
+  code { font-family: ui-monospace, SFMono-Regular, monospace; font-size: .92em; overflow-wrap: anywhere; word-break: break-word; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", sans-serif;
+    background: var(--bg); color: var(--ink); line-height: 1.65; overflow-x: hidden;
+    transition: background .3s, color .3s; -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  .serif { font-family: ui-serif, "New York", Georgia, "Songti SC", serif; }
+
+  .bg-orbs { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+  .orb { position: absolute; border-radius: 50%; filter: blur(90px); opacity: .5; animation: float 18s ease-in-out infinite alternate; }
+  .orb.o1 { width: 520px; height: 520px; background: rgba(0, 113, 227, .22); top: -160px; left: -120px; }
+  .orb.o2 { width: 460px; height: 460px; background: rgba(181, 86, 60, .16); top: 200px; right: -140px; animation-delay: -6s; }
+  .orb.o3 { width: 420px; height: 420px; background: rgba(120, 90, 240, .15); top: 1100px; left: 20%; animation-delay: -11s; }
+  html[data-theme="dark"] .orb { opacity: .22; }
+  @keyframes float { from { transform: translate(0, 0) scale(1); } to { transform: translate(40px, 30px) scale(1.08); } }
+
+  .wrap { max-width: 1140px; margin: 0 auto; padding: 0 28px; }
+
+  /* Nav */
+  nav.topbar {
+    position: sticky; top: 12px; z-index: 50; margin: 12px auto 0; max-width: 1060px; padding: 0 14px;
+  }
+  .topbar-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    background: var(--surface); backdrop-filter: blur(24px) saturate(180%); -webkit-backdrop-filter: blur(24px) saturate(180%);
+    border: 1px solid var(--line); border-radius: 22px; padding: 10px 18px; box-shadow: 0 6px 24px rgba(0,0,0,.05);
+  }
+  .brand { font-weight: 700; font-size: 18px; letter-spacing: -.3px; display: flex; align-items: center; gap: 8px; }
+  .brand-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+  .nav-links { display: flex; gap: 26px; font-size: 14px; color: var(--sub); font-weight: 500; }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-actions { display: flex; gap: 8px; align-items: center; }
+  .icon-btn, .pill-btn {
+    border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer;
+    border-radius: 999px; font-size: 13px; font-weight: 500; padding: 6px 13px; transition: transform .15s, border-color .15s;
+  }
+  .icon-btn:hover, .pill-btn:hover { transform: translateY(-1px); border-color: var(--accent); }
+  @media (max-width: 760px) { .nav-links { display: none; } .topbar { top: 8px; margin-top: 8px; padding: 0 10px; } .topbar-inner { padding: 8px 12px; border-radius: 18px; } .brand { font-size: 16px; } .pill-btn { font-size: 12px; padding: 5px 10px; } }
+
+  /* Hero */
+  .hero { display: grid; grid-template-columns: 1.18fr .82fr; gap: 56px; align-items: center; padding: 84px 0 56px; }
+  @media (max-width: 900px) { .hero { grid-template-columns: 1fr; gap: 32px; padding-top: 52px; } }
+  .avail {
+    display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600;
+    background: var(--surface); border: 1px solid var(--line); padding: 6px 14px; border-radius: 999px; margin-bottom: 24px; color: var(--sub);
+  }
+  .pulse { width: 8px; height: 8px; border-radius: 50%; background: #28c840; box-shadow: 0 0 0 0 rgba(40,200,64,.5); animation: pulse 2s infinite; }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(40,200,64,.5);} 70% { box-shadow: 0 0 0 9px rgba(40,200,64,0);} 100% { box-shadow: 0 0 0 0 rgba(40,200,64,0);} }
+  .hero h1 { font-size: clamp(38px, 5.4vw, 62px); line-height: 1.1; letter-spacing: -1.8px; font-weight: 800; }
+  .hero h1 .grad { background: linear-gradient(100deg, #0071e3, #6c4cf1 55%, #b5563c); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero p.lead { font-size: 17px; color: var(--sub); margin-top: 22px; max-width: 560px; line-height: 1.75; }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+  .tag { font-size: 12.5px; color: var(--sub); background: var(--surface); border: 1px solid var(--line); padding: 4px 11px; border-radius: 8px; font-weight: 500; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; align-items: center; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; padding: 12px 22px; font-size: 15px; font-weight: 600;
+    transition: transform .2s, box-shadow .2s; border: 1px solid transparent; cursor: pointer;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-primary { background: var(--accent); color: #fff; box-shadow: 0 8px 20px rgba(0,113,227,.25); }
+  .btn-secondary { background: var(--card); color: var(--ink); border-color: var(--line); box-shadow: 0 2px 8px rgba(0,0,0,.03); }
+  .btn-sm { padding: 8px 15px; font-size: 13px; }
+  .resume-links { font-size: 12.5px; color: var(--muted); margin-top: 12px; display: flex; flex-wrap: wrap; gap: 10px; }
+  .resume-links a { color: var(--accent); border-bottom: 1px dashed rgba(0,113,227,.4); }
+
+  .hero-card {
+    background: var(--surface); backdrop-filter: blur(24px); border: 1px solid var(--glass-border);
+    border-radius: 32px; padding: 28px; box-shadow: var(--shadow); position: relative;
+  }
+  .profile-row { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; }
+  .profile-row img { width: 60px; height: 60px; border-radius: 18px; border: 2px solid var(--card); box-shadow: 0 4px 12px rgba(0,0,0,.08); }
+  .profile-row .name { font-size: 18px; font-weight: 700; }
+  .profile-row .handle { font-size: 13px; color: var(--muted); font-family: ui-monospace, SFMono-Regular, monospace; }
+  .metrics-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .metric { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 16px; }
+  .metric .num { font-size: 26px; font-weight: 800; letter-spacing: -1px; line-height: 1.15; }
+  .metric .num.blue { color: var(--accent); }
+  .metric .lbl { font-size: 12.5px; color: var(--sub); margin-top: 4px; }
+  .honest-mini { font-size: 12px; color: var(--muted); margin-top: 16px; line-height: 1.6; padding-top: 14px; border-top: 1px dashed var(--line); }
+
+  /* Section headers */
+  section.block { padding: 46px 0; }
+  .sec-head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 26px; gap: 20px; flex-wrap: wrap; }
+  .sec-kicker { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); font-weight: 700; margin-bottom: 6px; }
+  .sec-title { font-size: clamp(26px, 3.4vw, 36px); font-weight: 800; letter-spacing: -.8px; line-height: 1.2; }
+  .sec-desc { color: var(--sub); font-size: 15px; max-width: 540px; margin-top: 6px; }
+
+  /* Open source */
+  .os-card {
+    background: linear-gradient(135deg, #16161c 0%, #1f2330 60%, #1b2b45 100%); color: #f5f5f7;
+    border-radius: 32px; padding: 38px; box-shadow: 0 24px 60px rgba(15, 23, 42, .22);
+    display: grid; grid-template-columns: 1.15fr .85fr; gap: 40px; align-items: center; position: relative; overflow: hidden;
+  }
+  @media (max-width: 900px) { .os-card { grid-template-columns: 1fr; padding: 26px; } }
+  .os-badge { display: inline-flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+  .os-badge span { font-size: 11.5px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.14); }
+  .os-badge span.open { background: rgba(40,200,64,.16); color: #6fe58a; border-color: rgba(111,229,138,.3); }
+  .os-card h3 { font-size: 25px; line-height: 1.3; letter-spacing: -.4px; margin-bottom: 14px; }
+  .os-card p { color: rgba(245,245,247,.78); font-size: 14.5px; line-height: 1.75; }
+  .os-card p + p { margin-top: 10px; }
+  .os-actions { margin-top: 22px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .bench-box { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); border-radius: 22px; padding: 22px; }
+  .bench-title { font-size: 13px; font-weight: 600; color: rgba(255,255,255,.85); margin-bottom: 16px; }
+  .bar-row { display: grid; grid-template-columns: 96px 1fr 46px; align-items: center; gap: 10px; font-size: 12px; margin-top: 10px; color: rgba(255,255,255,.75); }
+  .bar-track { height: 10px; background: rgba(255,255,255,.08); border-radius: 99px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, #339af0, #b5563c); }
+  .bar-fill.good { background: #34c759; }
+  .bench-note { font-size: 11.5px; color: rgba(255,255,255,.52); margin-top: 14px; line-height: 1.55; }
+
+  /* Filters */
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+  .filter-btn { border: 1px solid var(--line); background: var(--surface); color: var(--sub); padding: 8px 16px; border-radius: 999px; font-size: 13.5px; font-weight: 600; cursor: pointer; }
+  .filter-btn.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+  /* Big project cards */
+  .proj-card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 32px; box-shadow: var(--shadow);
+    overflow: hidden; margin-bottom: 32px; display: grid; grid-template-columns: 1fr 1.05fr;
+    transition: transform .35s ease, opacity .3s ease;
+  }
+  .proj-card.hidden { display: none; }
+  .proj-card.reverse .proj-media { order: 2; }
+  @media (max-width: 920px) { .proj-card { grid-template-columns: 1fr; } .proj-card.reverse .proj-media { order: 0; } }
+  .proj-body { padding: 36px; display: flex; flex-direction: column; justify-content: center; }
+  .proj-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+  .proj-tags span { font-size: 11.5px; font-weight: 600; color: var(--accent); background: var(--accent-soft); padding: 4px 10px; border-radius: 8px; }
+  .proj-body h3 { font-size: 26px; font-weight: 800; letter-spacing: -.5px; line-height: 1.25; }
+  .proj-sub { font-size: 14px; color: var(--muted); font-weight: 500; margin-top: 4px; }
+  .proj-points { list-style: none; margin-top: 18px; display: grid; gap: 10px; }
+  .proj-points li { font-size: 14px; color: var(--sub); padding-left: 18px; position: relative; line-height: 1.65; }
+  .proj-points li::before { content: ""; width: 6px; height: 6px; background: var(--accent); border-radius: 50%; position: absolute; left: 2px; top: 9px; }
+  .proj-points li b { color: var(--ink); }
+  .proj-actions { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .private-note { font-size: 12.5px; color: var(--muted); background: var(--bg); padding: 7px 12px; border-radius: 10px; }
+
+  .proj-media { background: linear-gradient(145deg, #eef2f7, #f7f4ef); padding: 32px; display: flex; align-items: center; justify-content: center; position: relative; min-height: 360px; }
+  html[data-theme="dark"] .proj-media { background: linear-gradient(145deg, #141820, #1f1c22); }
+  .media-caption { position: absolute; bottom: 12px; left: 0; right: 0; text-align: center; font-size: 11px; color: var(--muted); }
+  .browser-mock { width: 100%; background: #fff; border-radius: 14px; box-shadow: 0 18px 40px rgba(0,0,0,.12); overflow: hidden; border: 1px solid rgba(0,0,0,.06); }
+  .browser-bar { height: 26px; background: #f1f1f4; display: flex; align-items: center; gap: 5px; padding: 0 10px; border-bottom: 1px solid #e5e5ea; }
+  .browser-bar i { width: 7px; height: 7px; border-radius: 50%; background: #d1d1d6; }
+  .browser-bar i:nth-child(1){background:#ff5f57}.browser-bar i:nth-child(2){background:#febc2e}.browser-bar i:nth-child(3){background:#28c840}
+  .browser-mock img { width: 100%; display: block; }
+  .phones-pair { display: flex; gap: 18px; align-items: center; }
+  .phone-mock { background: #fff; border: 6px solid #2c2c2e; border-radius: 34px; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,.16); }
+  .phone-mock img { width: 168px; display: block; }
+  .phone-mock:nth-child(2) { transform: translateY(18px); }
+  @media (max-width: 480px) { .phone-mock img { width: 132px; } .proj-body { padding: 24px; } .proj-media { padding: 22px 16px 36px; } }
+  .lex-layout { position: relative; width: 100%; display: flex; align-items: center; justify-content: center; margin-bottom: 18px; }
+  .lex-main { width: 88%; border-radius: 18px; overflow: hidden; box-shadow: 0 18px 40px rgba(0,0,0,.12); border: 1px solid rgba(0,0,0,.05); }
+  .lex-main img { width: 100%; display: block; }
+  .lex-side { position: absolute; right: -4px; bottom: -14px; width: 34%; border-radius: 12px; overflow: hidden; border: 4px solid #fff; box-shadow: 0 12px 30px rgba(0,0,0,.18); }
+  .lex-side img { width: 100%; display: block; }
+
+  /* More grid */
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  @media (max-width: 920px) { .grid-3 { grid-template-columns: 1fr; } }
+  .mini-card { background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 26px; box-shadow: 0 6px 20px rgba(0,0,0,.03); display: flex; flex-direction: column; justify-content: space-between; transition: transform .2s, border-color .2s; }
+  .mini-card:hover { transform: translateY(-4px); border-color: rgba(0,113,227,.3); }
+  .mini-icon { width: 44px; height: 44px; border-radius: 13px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 19px; margin-bottom: 16px; background: var(--accent-soft); color: var(--accent); }
+  .mini-card h4 { font-size: 18px; font-weight: 700; line-height: 1.35; }
+  .mini-card .mini-sub { font-size: 12px; color: var(--muted); margin: 3px 0 10px; }
+  .mini-card p { font-size: 13.5px; color: var(--sub); line-height: 1.65; }
+  .mini-foot { margin-top: 18px; font-size: 13px; color: var(--accent); font-weight: 600; display: flex; flex-wrap: wrap; gap: 12px; }
+  .mini-foot span.plain { color: var(--muted); font-weight: 500; }
+
+  /* Method */
+  .method-box { background: var(--surface); border: 1px solid var(--line); backdrop-filter: blur(20px); border-radius: 32px; padding: 38px; }
+  .method-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 24px; }
+  @media (max-width: 860px) { .method-steps { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 520px) { .method-steps { grid-template-columns: 1fr; } }
+  .step { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px; }
+  .step-num { font-family: ui-monospace, monospace; font-size: 12px; color: var(--accent); font-weight: 700; }
+  .step h5 { font-size: 15px; margin: 6px 0; }
+  .step p { font-size: 13px; color: var(--sub); line-height: 1.6; }
+  .method-note { margin-top: 20px; font-size: 13.5px; color: var(--sub); line-height: 1.7; }
+
+  .stack-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 20px; }
+  @media (max-width: 860px) { .stack-grid { grid-template-columns: repeat(2, 1fr); } }
+  .stack-group { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 20px; }
+  .stack-group h5 { font-size: 14px; margin-bottom: 10px; color: var(--ink); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chips span { font-size: 12px; color: var(--sub); background: var(--bg); padding: 3px 9px; border-radius: 7px; }
+
+  /* Contact */
+  .contact-card { background: linear-gradient(135deg, rgba(0,113,227,.1), rgba(120,90,240,.08)); border: 1px solid var(--line); border-radius: 32px; padding: 44px 38px; text-align: center; }
+  .contact-card h3 { font-size: clamp(24px, 3.2vw, 34px); font-weight: 800; letter-spacing: -.6px; line-height: 1.25; }
+  .contact-card p { color: var(--sub); font-size: 15px; margin-top: 12px; max-width: 620px; margin-left: auto; margin-right: auto; }
+  footer { text-align: center; padding: 28px 0 48px; font-size: 12.5px; color: var(--muted); }
+  .toast { position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%) translateY(20px); background: #1d1d1f; color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 13.5px; opacity: 0; pointer-events: none; transition: all .25s; z-index: 99; }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+
+<div class="bg-orbs"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div></div>
+
+<nav class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#top"><span class="brand-dot"></span>milo<span style="color:var(--muted);font-weight:500">.portfolio</span></a>
+    <div class="nav-links">
+      <a href="#opensource">开源贡献</a>
+      <a href="#projects">代表项目</a>
+      <a href="#method">工作方式</a>
+      <a href="#contact">联系合作</a>
+    </div>
+    <div class="nav-actions">
+      <a class="pill-btn" href="resume/index.html" target="_blank">简历预览</a>
+      <button class="icon-btn" id="themeToggle" aria-label="切换深浅色模式">◐</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero wrap" id="top">
+  <div>
+    <div class="avail"><span class="pulse"></span>正在寻找 2027 寒假 / 日常实习 · 北京 / 上海 / 深圳</div>
+    <h1>把模糊的想法，<br><span class="grad">做成能跑起来的产品。</span></h1>
+    <p class="lead">我是丁泽一（milo），软件工程大三学生，一个 AI 原生产品开发者。我不只写 Demo——我的小程序每天在真实打印店里接单出货，我的笔记 App 拿过万人黑客松的先锋探索奖，我也能把代码改进数据库内核的仓库。</p>
+    <div class="tag-row">
+      <span class="tag">河北东方学院 · 软件工程大三</span>
+      <span class="tag">TRAE 创造力大赛 Top 2000</span>
+      <span class="tag">AI 原生工程实践者</span>
+      <span class="tag">米粉 · 雷军长期主义信徒</span>
+    </div>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#projects">看代表项目 ↓</a>
+      <a class="btn btn-secondary" href="resume/resume-ai.pdf" target="_blank">下载简历 PDF（AI 方向）</a>
+    </div>
+    <div class="resume-links">
+      其他岗位方向简历：
+      <a href="resume/resume-bigtech.pdf" target="_blank">互联网大厂版</a>
+      <a href="resume/resume-auto.pdf" target="_blank">车企 / 智能座舱版</a>
+      <a href="resume/index.html" target="_blank">在线编辑与导出 →</a>
+    </div>
+  </div>
+
+  <div class="hero-card">
+    <div class="profile-row">
+      <img src="assets/avatar-160.jpg" alt="milo GitHub 头像" loading="lazy">
+      <div>
+        <div class="name">丁泽一（milo）</div>
+        <div class="handle">@joey08121112-web</div>
+      </div>
+    </div>
+    <div class="metrics-grid">
+      <div class="metric"><div class="num blue">1,600+</div><div class="lbl">线上真实打印订单流转</div></div>
+      <div class="metric"><div class="num">50k+</div><div class="lbl">Lexnote iOS 本体 Swift 代码行</div></div>
+      <div class="metric"><div class="num">71×</div><div class="lbl">seekdb 向量检索退化问题定位</div></div>
+      <div class="metric"><div class="num blue">前 7%</div><div class="lbl">TRAE 大赛 3 万+ 报名排名</div></div>
+    </div>
+    <div class="honest-mini"><b>坦诚的开发方式</b>：我负责产品定义、架构与规则拍板、验收和线上兜底；代码实现与 Claude Code、Codex、ZCode 等 AI Agent 深度协同完成。把 AI 产出推进到生产级可用，正是我擅长的事。</div>
+  </div>
+</header>
+
+<section class="block wrap" id="opensource">
+  <div class="os-card">
+    <div>
+      <div class="os-badge"><span class="open">● OPEN · 评审中</span><span>CLA 已签署</span><span>C++ · SQL 执行层</span></div>
+      <h3>给 OceanBase 官方数据库仓库<br>提交向量检索性能优化 PR</h3>
+      <p>在 <b>oceanbase/seekdb</b> 中修复 issue #1489：带过滤条件的 HNSW 向量检索遇到重复 OR 条件时最高退化 <b>71 倍</b>（128 个重复条件带来约 2,600 万次冗余谓词求值）。</p>
+      <p>我定位到 <code>ObPushdownFilterConstructor</code> 只对 AND 父节点做节点合并、缺少表达式幂等去重，在计划阶段用 <code>same_as()</code> 剔除重复项，并响应代码评审排除了 Runtime Filter 误判去重的边界问题。</p>
+      <div class="os-actions">
+        <a class="btn btn-primary btn-sm" href="https://github.com/oceanbase/seekdb/pull/2380" target="_blank">查看 PR #2380 →</a>
+        <a class="btn btn-secondary btn-sm" href="https://github.com/oceanbase/seekdb/issues/1489" target="_blank" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.25)">对应官方 Issue #1489</a>
+      </div>
+    </div>
+    <div class="bench-box">
+      <div class="bench-title">修复前实测：ANN 延迟随重复条件数线性膨胀</div>
+      <div class="bar-row"><span>1 个条件</span><div class="bar-track"><div class="bar-fill" style="width:5%"></div></div><b>3ms</b></div>
+      <div class="bar-row"><span>+32 重复 OR</span><div class="bar-track"><div class="bar-fill" style="width:33%"></div></div><b>21ms</b></div>
+      <div class="bar-row"><span>+64 重复 OR</span><div class="bar-track"><div class="bar-fill" style="width:56%"></div></div><b>35ms</b></div>
+      <div class="bar-row"><span>+128 重复 OR</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><b>62ms</b></div>
+      <div class="bar-row" style="margin-top:16px"><span style="color:#6fe58a">去重后</span><div class="bar-track"><div class="bar-fill good" style="width:8%"></div></div><b style="color:#6fe58a">基线</b></div>
+      <div class="bench-note">注：数据来自 PR 描述中的 Docker 基准测试（30k 行、8 维向量、二次查询墙钟时间）。去重后不再受重复操作数数量影响；PR 目前处于代码评审阶段、尚未合并。</div>
+    </div>
+  </div>
+</section>
+
+<section class="block wrap" id="projects">
+  <div class="sec-head">
+    <div>
+      <div class="sec-kicker">Featured Projects</div>
+      <h2 class="sec-title">三个扛得住真实场景的主力项目</h2>
+      <div class="sec-desc">从真实交易的商业小程序，到 5 万行 Swift 的 iPad 学习工具，再到带防幻觉机制的教育 Agent。</div>
+    </div>
+    <div class="filters">
+      <button class="filter-btn active" data-filter="all">全部</button>
+      <button class="filter-btn" data-filter="ai">AI 与 Agent</button>
+      <button class="filter-btn" data-filter="fullstack">商业与全栈</button>
+      <button class="filter-btn" data-filter="client">移动端与客户端</button>
+    </div>
+  </div>
+
+  <!-- Project 1: 学伴小N -->
+  <article class="proj-card" data-cat="ai client">
+    <div class="proj-body">
+      <div class="proj-tags"><span>AI Agent 防幻觉</span><span>全双工实时语音</span><span>游戏与硬件联动</span></div>
+      <h3>学伴小N（NOVA）</h3>
+      <div class="proj-sub">多模态语音学习伙伴 · 产品发起与工程负责人（团队 2 名数学研究生负责教研）</div>
+      <ul class="proj-points">
+        <li><b>不让大模型拍脑袋出题</b>：设计「白名单模板 + 模型只选整数参数、程序独立复算题面与答案并逐项比对」机制，校验不过宁可不发布；分数由程序规则算，不由模型编。</li>
+        <li><b>记忆治理与证据链</b>：区分首次独立完成与提示下完成，报告只引用受控事实；实现双代次记忆开关与按账号隔离的 SQLite 存储和请求幂等。</li>
+        <li><b>全双工实时语音</b>：火山引擎 RTC + 双向流式 ASR/TTS + AudioWorklet 采集；形象支持拖拽收起不中断收音，用真实音频 RMS 包络驱动嘴形，异常时如实降级。</li>
+        <li><b>游戏与桌宠硬件</b>：五维训练联动《星溪镇》Godot 游戏并适配 HTML5 网页版；基于 M5Stack CoreS3 设计 3D 打印圆壳并完成供电与 I2S 音频硬件核验。</li>
+      </ul>
+      <div class="proj-actions">
+        <a class="btn btn-primary btn-sm" href="https://github.com/joey08121112-web/acc-hackathon-xiaon" target="_blank">GitHub 开源仓库 ↗</a>
+        <span class="private-note">React / TypeScript · Node.js · SQLite · GLM</span>
+      </div>
+    </div>
+    <div class="proj-media">
+      <div class="phones-pair">
+        <div class="phone-mock"><img src="assets/xiaon-map.jpg" alt="小N 五维探索地图" loading="lazy"></div>
+        <div class="phone-mock"><img src="assets/xiaon-task.jpg" alt="小N 分步提示作答页" loading="lazy"></div>
+      </div>
+      <div class="media-caption">真实运行界面：五维探索地图与「提示下完成如实记录」作答页</div>
+    </div>
+  </article>
+
+  <!-- Project 2: 打印店 -->
+  <article class="proj-card reverse" data-cat="fullstack ai">
+    <div class="proj-body">
+      <div class="proj-tags"><span>真实自营业务</span><span>1,600+ 线上订单</span><span>双机自动打印</span><span>性能优化</span></div>
+      <h3>RMW的纸间 · 云打印平台</h3>
+      <div class="proj-sub">原 milo 打印小店 · 创始人 / 产品负责人 / 全栈开发与线上运维</div>
+      <ul class="proj-points">
+        <li><b>不是课程作业，是真生意</b>：学生手机上传 PDF 自助下单，后台自动核价派单到两台打印电脑，替代微信私聊报价；线上订单库累计 <b>1,600+ 笔真实订单</b>。</li>
+        <li><b>调度与防混纸工程</b>：按金额整单分流（≥¥8 进 1 号点）+ 90 秒心跳离线自动转单；云端点位串行锁、本机单实例锁与无手机号大号取件码封面页防串纸；按金额上限自动领单（大单空闲才打、退回不抢打）。</li>
+        <li><b>懂场景的计价设计</b>：用 <code>pdftoppm</code> 渲染后像素分块检测 IDE 深色背景页（深色重墨翻倍），防止学生打代码课设亏墨；支持同文件部分彩印、部分单双面与本地缩印生成 Word。</li>
+        <li><b>生产级性能优化</b>：订单增长后统计查询要 7.7–9.2s，通过 9 个复合索引、字段投影、索引分页、并发请求合并与前端过期响应拦截完成治理；每次部署留回滚快照与哈希核验。</li>
+      </ul>
+      <div class="proj-actions">
+        <a class="btn btn-primary btn-sm" href="https://github.com/joey08121112-web/print-shop-miniprogram" target="_blank">公开脱敏仓库 ↗</a>
+        <a class="btn btn-secondary btn-sm" href="https://admin.miloaxel.xyz" target="_blank">线上后台入口（需授权账号）</a>
+      </div>
+    </div>
+    <div class="proj-media" style="flex-direction:column;gap:16px">
+      <div class="browser-mock" style="max-width:470px">
+        <div class="browser-bar"><i></i><i></i><i></i></div>
+        <img src="assets/print-admin.jpg" alt="打印店网页管理工作台" loading="lazy">
+      </div>
+      <div class="media-caption" style="position:static">管理与后台布局交互预览稿（合成演示数据，非真实顾客信息）</div>
+    </div>
+  </article>
+
+  <!-- Project 3: Lexnote -->
+  <article class="proj-card" data-cat="client ai">
+    <div class="proj-body">
+      <div class="proj-tags"><span>抖音 TRAE 大赛 Top 2000</span><span>5 万行 Swift</span><span>混合笔迹引擎</span></div>
+      <h3>Lexnote · AI 学习笔记 App</h3>
+      <div class="proj-sub">面向考研场景的 iPad 手写学习工具 · 独立产品负责人 / iOS 与 AI 链路</div>
+      <ul class="proj-points">
+        <li><b>官方赛事背书</b>：3 万+ 报名者中获抖音 TRAE 创造力大赛 Top 2000「先锋探索者」（前 7%）。</li>
+        <li><b>自研混合笔迹方案</b>：书写瞬间用 One Euro 滤波、压感/速度伪压感、笔锋与侧锋自绘实时墨迹，抬笔转为标准 <code>PKStroke</code> 交回 PencilKit——既拿到自定义笔感，又不破坏底层保存与插页迁移链路。</li>
+        <li><b>学习闭环</b>：PDF 原位阅读、点词词根词树、长难句拆解、AI 圈选解题（苏格拉底提示/分步解答）、错题本与 FSRS 间隔重复复习。</li>
+        <li><b>数据安全与 AI 诚实</b>：分块流式备份 + CRC-32 校验、全库快照恢复、「最近删除」30 天找回；AI 流式传输发生截断时明确标注中断，绝不把半截回答当完整结果。</li>
+      </ul>
+      <div class="proj-actions">
+        <span class="private-note">源码私有维护中 · 面试可现场走读代码与真机演示</span>
+      </div>
+    </div>
+    <div class="proj-media">
+      <div class="lex-layout">
+        <div class="lex-main"><img src="assets/lexnote-ai.jpg" alt="Lexnote AI 助手气泡" loading="lazy"></div>
+        <div class="lex-side"><img src="assets/lexnote-cover.jpg" alt="Lexnote 笔记本封面设计" loading="lazy"></div>
+      </div>
+      <div class="media-caption">iPad 模拟器实测界面：AI 圈选问答气泡（带原文页码引用）与笔记本封面系统</div>
+    </div>
+  </article>
+</section>
+
+<section class="block wrap" style="padding-top:10px">
+  <div class="grid-3">
+    <div class="mini-card">
+      <div>
+        <div class="mini-icon">🎧</div>
+        <h4>聆 · Aidol 耳机语音助手</h4>
+        <div class="mini-sub">5 人黑客松团队 · Android + FastAPI</div>
+        <p>给蓝牙耳机接上「智能体层」：接入 Rise 耳机 SDK、Qwen Omni 原生音频与流式 ASR/TTS，结合高德地图做通勤提醒与会议纪要。适合车载语音与智能硬件场景参考。</p>
+      </div>
+      <div class="mini-foot"><a href="https://github.com/joey08121112-web/Aidol-17-ling-work" target="_blank">GitHub 开源仓库 ↗</a></div>
+    </div>
+    <div class="mini-card">
+      <div>
+        <div class="mini-icon">纳</div>
+        <h4>纳言 NaYan · 建议收件箱</h4>
+        <div class="mini-sub">macOS 本地桌面应用 · Tauri 2 + Rust</div>
+        <p>把散落在各个 AI 会话里的好建议一键收进本地：AX 划词、框选 OCR、自定义全局热键、MCP Server（7 个工具）与 Obsidian 导出。本人日常沉淀使用 60+ 条目。</p>
+      </div>
+      <div class="mini-foot"><a href="https://github.com/joey08121112-web/nayan" target="_blank">早期开源快照（10 月版）↗</a><span class="plain">现 v0.4.0 本地私有迭代</span></div>
+    </div>
+    <div class="mini-card">
+      <div>
+        <div class="mini-icon">27</div>
+        <h4>前端复刻实验室</h4>
+        <div class="mini-sub">交互式学习平台 · 纯 HTML/CSS/JS</div>
+        <p>把 Apple 官网拆成教材的 27 关交互课程：内置 Live 代码编辑器、真实 DOM 判分与盲审期末考，零后端依赖，已上线 GitHub Pages。</p>
+      </div>
+      <div class="mini-foot"><a href="https://joey08121112-web.github.io/frontend-replica-lab/" target="_blank">在线体验（可点开玩）↗</a><a href="https://github.com/joey08121112-web/frontend-replica-lab" target="_blank">源码</a></div>
+    </div>
+  </div>
+  <div style="margin-top:16px;font-size:13px;color:var(--muted);display:flex;gap:18px;flex-wrap:wrap">
+    <span>其他公开实验作品：</span>
+    <a style="color:var(--accent)" href="https://github.com/joey08121112-web/ILoop-Study" target="_blank">ILoop-Study · BoHack SEIRS + EnKF 流式预测 ↗</a>
+    <a style="color:var(--accent)" href="https://github.com/joey08121112-web/praxis" target="_blank">Praxis · MCP Skill 经验市场 ↗</a>
+    <a style="color:var(--accent)" href="https://github.com/joey08121112-web/ai-agent-se-learning-rules" target="_blank">AI 编程学习规则包 ↗</a>
+  </div>
+</section>
+
+<section class="block wrap" id="method">
+  <div class="method-box">
+    <div class="sec-kicker">How I Work with AI</div>
+    <h2 class="sec-title" style="font-size:28px">代码大多由 AI 协同生成，但结果由我负责。</h2>
+    <p class="sec-desc" style="max-width:820px">我把自己定位为「AI 加速的一人工程团队」的产品与技术负责人。AI 负责大量代码实现，我负责那些决定产品成败、也是最难外包的部分：</p>
+    <div class="method-steps">
+      <div class="step"><div class="step-num">01 / DEFINE</div><h5>定义问题与边界</h5><p>自己就是真实用户：开小灶吃透学生打印流程、考研复习痛点和多 AI 会话的混乱，定下做什么、坚决不做什么。</p></div>
+      <div class="step"><div class="step-num">02 / DECIDE</div><h5>拍板架构与规则</h5><p>决定计费规则、双机分流、混合笔迹如何保留底层存储、AI 出题如何被程序复算约束，写清业务不变量。</p></div>
+      <div class="step"><div class="step-num">03 / VERIFY</div><h5>审查与测试兜底</h5><p>拆任务卡并派多个 AI 工具交叉审计，跑单元测试与 Playwright/XCTest 自动化，主动挑 AI 的错（不迷信「已完成」）。</p></div>
+      <div class="step"><div class="step-num">04 / OPERATE</div><h5>上线与故障兜底</h5><p>真机验收、部署留回滚快照、线上慢查询做索引与并发治理、接单真实故障负责到底。本地跑通绝不等同上线。</p></div>
+    </div>
+    <div class="method-note">也因为深知「AI 代写容易让人看不懂自己的代码」，我开源了 <a href="https://github.com/joey08121112-web/ai-agent-se-learning-rules" target="_blank" style="color:var(--accent)">AI 结对编程学习规则包</a>，并始终对简历上的每一项指标保留测试、日志或代码证据。</div>
+  </div>
+</section>
+
+<section class="block wrap" style="padding-top:0">
+  <div class="sec-head"><div><div class="sec-kicker">Toolkit</div><h2 class="sec-title" style="font-size:26px">技术栈</h2></div></div>
+  <div class="stack-grid">
+    <div class="stack-group"><h5>客户端与移动</h5><div class="chips"><span>Swift / SwiftUI</span><span>PDFKit / PencilKit</span><span>SwiftData</span><span>Android (Kotlin/Java)</span></div></div>
+    <div class="stack-group"><h5>前端与全栈</h5><div class="chips"><span>TypeScript / React</span><span>微信小程序原生</span><span>Node.js</span><span>Python / FastAPI</span><span>云开发 / 云托管</span></div></div>
+    <div class="stack-group"><h5>AI 与语音</h5><div class="chips"><span>LLM 工具调用与校验</span><span>Prompt / Schema 契约</span><span>火山 RTC</span><span>流式 ASR / TTS</span><span>Qwen Omni</span><span>MCP Server</span></div></div>
+    <div class="stack-group"><h5>数据与工程</h5><div class="chips"><span>SQLite / 索引优化</span><span>Rust / Tauri</span><span>C++（数据库内核修改）</span><span>Docker</span><span>Cloudflare Pages</span><span>XCTest / Playwright</span></div></div>
+  </div>
+</section>
+
+<section class="block wrap" id="contact">
+  <div class="contact-card">
+    <h3>如果你正在找一个能把想法快速落地、<br>又愿意为线上结果负责的实习生</h3>
+    <p>可到岗时间灵活，目标城市北京 / 上海 / 深圳或远程。欢迎通过邮件、微信或 GitHub 联系我，我可以提供项目真机演示与代码走读。</p>
+    <div class="cta-row" style="justify-content:center">
+      <button class="btn btn-primary" onclick="copyWechat()">复制微信号：milo-axel</button>
+      <a class="btn btn-secondary" href="mailto:joey08121112@gmail.com?subject=%E5%AE%9E%E4%B9%A0%E6%B4%BD%E8%B0%88%20-%20%E4%B8%81%E6%B3%BD%E4%B8%80">发邮件给我</a>
+      <a class="btn btn-secondary" href="https://github.com/joey08121112-web" target="_blank">GitHub 主页 ↗</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>丁泽一（milo）· 2026 ｜ 设计与构建：AI 协同实现 · 内容与数据均经核对</div>
+</footer>
+
+<div class="toast" id="toast">微信号 milo-axel 已复制到剪贴板</div>
+
+<script>
+  const root = document.documentElement;
+  const savedTheme = localStorage.getItem('milo_portfolio_theme');
+  if (savedTheme) root.setAttribute('data-theme', savedTheme);
+  document.getElementById('themeToggle').addEventListener('click', () => {
+    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    localStorage.setItem('milo_portfolio_theme', next);
+  });
+
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const f = btn.dataset.filter;
+      document.querySelectorAll('.proj-card').forEach(card => {
+        const cats = (card.dataset.cat || '').split(' ');
+        card.classList.toggle('hidden', f !== 'all' && !cats.includes(f));
+      });
+    });
+  });
+
+  function copyWechat() {
+    const done = () => {
+      const t = document.getElementById('toast');
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2200);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText('milo-axel').then(done).catch(done);
+    } else { done(); }
+  }
+</script>
+</body>
+</html>

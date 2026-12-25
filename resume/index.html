@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>丁泽一 · 实习简历</title>
+<style>
+  :root {
+    --ink: #1d1d1f;
+    --sub: #48484a;
+    --muted: #6e6e73;
+    --accent: #0057c2;
+    --line: #d2d2d7;
+    --soft: #f5f7fa;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #e9e9ee; color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", Arial, sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .toolbar {
+    position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.9); backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--line); padding: 10px 16px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center;
+  }
+  .toolbar button {
+    border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 999px;
+    padding: 7px 14px; font-size: 13px; cursor: pointer; font-weight: 500; transition: all .15s;
+  }
+  .toolbar button.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .toolbar button.primary { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; }
+  .toolbar .tip { width: 100%; text-align: center; font-size: 12px; color: var(--muted); }
+  .sheet {
+    width: 210mm; min-height: 297mm; margin: 16px auto 40px; background: #fff; padding: 9mm 10mm 8mm;
+    box-shadow: 0 10px 40px rgba(0,0,0,.1); font-size: 8.85pt; line-height: 1.42;
+  }
+  .header { display: flex; justify-content: space-between; align-items: flex-end; gap: 12pt; border-bottom: 1.6pt solid var(--ink); padding-bottom: 5pt; margin-bottom: 6pt; }
+  h1 { font-size: 19pt; letter-spacing: .5pt; line-height: 1.1; font-weight: 700; }
+  h1 small { font-size: 10pt; font-weight: 500; color: var(--sub); margin-left: 6pt; letter-spacing: 0; }
+  .header > div:first-child { flex: 1; min-width: 0; }
+  .intent { margin-top: 4pt; font-size: 9.4pt; white-space: nowrap; font-weight: 600; color: var(--accent); }
+  .contact { text-align: right; font-size: 8.1pt; color: var(--sub); line-height: 1.55; white-space: nowrap; }
+  .contact a { color: var(--sub); text-decoration: none; }
+  .contact [contenteditable] { border-bottom: 1px dashed var(--accent); outline: none; min-width: 50px; display: inline-block; }
+  .contact [contenteditable].empty { background: #fff8dc; color: #9a6700; padding: 0 3px; border-radius: 2px; }
+
+  section { margin-top: 5.5pt; }
+  h2 { font-size: 9.6pt; font-weight: 700; letter-spacing: .5pt; margin-bottom: 3.5pt; display: flex; align-items: center; gap: 6pt; color: var(--ink); }
+  h2::after { content: ""; flex: 1; height: 0.6pt; background: var(--line); }
+
+  .row-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8pt; }
+  .edu-school { font-weight: 700; font-size: 8.8pt; }
+  .edu-detail { color: var(--sub); font-size: 8.2pt; margin-top: 1pt; }
+  .date { font-size: 8pt; color: var(--muted); white-space: nowrap; }
+
+  .proj { margin-top: 4.5pt; break-inside: avoid; }
+  .proj:first-of-type { margin-top: 1pt; }
+  .proj-name { font-weight: 700; font-size: 8.9pt; }
+  .proj-role { font-weight: 500; color: var(--sub); font-size: 8.1pt; margin-left: 4pt; }
+  .proj-link { font-size: 7.6pt; color: var(--accent); font-weight: 400; text-decoration: none; margin-left: 4pt; }
+  .stack { font-size: 8pt; color: var(--muted); margin-top: 0.5pt; }
+  ul { list-style: none; margin-top: 1.5pt; }
+  li { position: relative; padding-left: 8.5pt; margin-top: 1.2pt; color: #262628; }
+  li::before { content: "•"; position: absolute; left: 1pt; color: var(--accent); font-weight: 700; }
+  li b { font-weight: 600; color: #000; }
+  .os-box { background: var(--soft); border-left: 2.5pt solid var(--accent); padding: 4pt 7pt; border-radius: 0 4pt 4pt 0; }
+  .skills { color: var(--sub); font-size: 8.4pt; line-height: 1.45; }
+  .skills div { margin-top: 1pt; }
+  .honest { font-size: 7.6pt; color: var(--muted); margin-top: 2pt; }
+
+  @media print {
+    html, body { background: #fff; }
+    .toolbar { display: none !important; }
+    .sheet { width: auto; min-height: 0; margin: 0; padding: 0; box-shadow: none; }
+    @page { size: A4; margin: 8.5mm 10mm 8mm; }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <button data-dir="ai" class="active" onclick="setDir('ai')">大模型 / AI 应用岗</button>
+  <button data-dir="bigtech" onclick="setDir('bigtech')">互联网大厂</button>
+  <button data-dir="auto" onclick="setDir('auto')">汽车 / 智能座舱岗</button>
+  <button class="primary" onclick="window.print()">打印 / 导出当前方向 PDF</button>
+  <div class="tip">提示：下方黄色标记处（手机号、实习时长）可直接点击修改并自动保存在本浏览器；导出前请填真实信息，页面自动压成一页 A4。</div>
+</div>
+
+<div class="sheet">
+  <div class="header">
+    <div>
+      <h1>丁泽一 <small>milo</small></h1>
+      <div class="intent" id="intent"></div>
+    </div>
+    <div class="contact">
+      <div>电话：<span id="phone" contenteditable="true">[点击填写手机号]</span> ｜ 微信：milo-axel</div>
+      <div>邮箱：joey08121112@gmail.com ｜ GitHub：<a href="https://github.com/joey08121112-web">joey08121112-web</a></div>
+      <div>城市：北京/上海/深圳 ｜ 时长：<span id="duration" contenteditable="true">3个月（可议）</span></div>
+    </div>
+  </div>
+
+  <section>
+    <h2>教育背景</h2>
+    <div class="row-top"><span class="edu-school">河北东方学院 · 人工智能学院 · 软件工程（本科）</span><span class="date">2024.09 – 2028.06（预计）</span></div>
+    <div class="edu-detail">荣誉：<b>抖音 TRAE 创造力大赛 Top 2000「先锋探索者」</b>（3 万+ 报名者，前 7%，作品为本人负责的 Lexnote）｜ 现居河北廊坊，可赴北京/上海/深圳实习</div>
+  </section>
+
+  <section id="os-section">
+    <h2>开源贡献</h2>
+    <div class="os-box">
+      <div class="row-top"><span class="proj-name">OceanBase seekdb（官方 AI 原生向量数据库）C++ SQL 优化 PR #2380 <span class="proj-role">（评审中，CLA 已签）</span></span><a class="proj-link" href="https://github.com/oceanbase/seekdb/pull/2380">链接</a></div>
+      <div>定位并修复官方 issue #1489「重复 OR 条件导致 HNSW 向量索引下推检索最高退化 71 倍」：在 <b>ObPushdownFilterConstructor</b> 计划阶段用 <b>same_as()</b> 做表达式幂等去重（提交约 125 行含回归测试）；并响应评审排除 Runtime Filter 误判去重边界。</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>项目经历</h2>
+    <div id="projects"></div>
+  </section>
+
+  <section>
+    <h2>技能与工作方式</h2>
+    <div class="skills">
+      <div><b>技术栈</b>：TypeScript / React / Node.js / 微信小程序与云开发；Swift / SwiftUI / PDFKit / PencilKit；Python / FastAPI；SQLite 索引与事务优化；Tauri + Rust（桌面工具）。</div>
+      <div><b>AI 工程</b>：熟悉 LLM 工具调用与输出校验、受控生成防幻觉、RAG 替代的知识注入、OpenAI 兼容接口适配、流式 ASR/TTS 与实时语音（RTC）接入。</div>
+      <div class="honest">协作方式说明：本人主导产品需求、业务规则与架构拍板、任务拆解、代码审查和线上验收，代码实现深度协同 Claude Code / Codex / ZCode 等 AI Agent 完成，强调可测试、可回滚的真实交付。</div>
+    </div>
+  </section>
+</div>
+
+<script>
+const common = {
+  print: {
+    title: "RMW的纸间（原 milo 打印小店）｜ 自营校园云打印平台",
+    role: "创始人 / 产品负责人 / 全栈与运维",
+    date: "2026.05 – 至今",
+    link: "https://github.com/joey08121112-web/print-shop-miniprogram",
+    linkText: "公开脱敏仓库",
+    stack: "微信小程序 · Node.js · 微信云函数/云数据库/云托管(Docker) · 腾讯云数据万象 · Cloudflare Pages",
+    bullets: [
+      "<b>真实业务规模</b>：独立从 0 搭建并运营校园自助打印平台（小程序 + 网页管理工作台 + 打印电脑助手），替代微信私聊报价，线上订单库累计承载 <b>1,600+ 笔真实订单</b>。",
+      "<b>双机分流与自动打印调度</b>：设计按金额整单分流（≥¥8 分配 1 号点）与打印电脑 90s 心跳离线兜底转单；用「云端点位串行锁 + 本机单实例锁 + 无隐私取件码封面页」防串纸混纸；实现按金额上限自动领单（大单空闲独占、退回单不抢打、硬件告警暂停）与多管理员权限分账。",
+      "<b>计价与文档处理引擎</b>：服务端权威计价与订单价格快照，支持部分页彩印/单双面与<b>深色重墨页自动翻倍</b>（容器内 pdftoppm 渲染后像素分块识别 IDE 深色背景占比，杜绝虚报页数）；自研文字/文件本地 1–6 栏 A4 缩印生成 Word 直打模块。",
+      "<b>查询性能治理</b>：针对订单增长后账本统计耗时 7.7–9.2s 的问题，落地 9 个复合索引、字段投影、索引分页、并发请求合并与前端代次号拦截过期响应；建立 36 份共享模块镜像哈希同步与「回滚快照 + 逐字节核验」发布流程。"
+    ]
+  },
+  xiaon: {
+    title: "学伴小N（NOVA）｜ 多模态语音学习伙伴与游戏化伴学 Agent",
+    role: "产品发起与工程负责人（2 名数学研究生负责教研）",
+    date: "2026.10 – 至今",
+    link: "https://github.com/joey08121112-web/acc-hackathon-xiaon",
+    linkText: "GitHub 开源",
+    stack: "React / TypeScript · Node.js · SQLite · LLM 工具调用校验 · 火山引擎 RTC · 双向流式 ASR/TTS · Godot Web",
+    bullets: [
+      "<b>防幻觉受控出题</b>：针对大模型乱出题、算错数的痛点，设计「白名单题型模板 + 模型仅给整数参数、程序独立复算题面/答案/解析并逐项比对」机制，叠加判题器验证、指纹去重与配额门控，校验不过不发布。",
+      "<b>证据链与记忆治理</b>：多角色分权（出题/导师/评分/计划独立契约），分数由程序规则计算而非模型给分，区分「首次独立完成」与「提示下完成」，报告仅渲染受控事实与原始作答证据；实现双代次记忆治理与账号隔离 SQLite 幂等存储。",
+      "<b>全双工实时语音</b>：接入火山 RTC 与双向流式 ASR/TTS、AudioWorklet PCM 采集实现语音通话浮层；自研可拖拽收起不中断收音的原创 SVG 伙伴形象，用音频 RMS 能量包络实时驱动嘴形，模型异常时明确降级不伪造回复。",
+      "<b>游戏与硬件联动</b>：将五维训练接入《星溪镇》Godot 游戏并导出 HTML5 网页版（跨域隔离头、内嵌中文字体修复、服务端检查点续玩）；基于 M5Stack CoreS3 设计 3D 打印桌宠圆壳并完成灯环供电/音频 I2S 功放等硬件可行性核验手册。"
+    ]
+  },
+  lexnote: {
+    title: "Lexnote ｜ 面向考研的 AI 手写学习笔记 App（iPad / iPhone）",
+    role: "独立产品负责人 / iOS 与 AI 链路",
+    date: "2026.07 – 至今",
+    link: null,
+    stack: "Swift / SwiftUI · PDFKit / PencilKit · SwiftData (SQLite) · Core Animation · LLM API · XCTest / UI 自动化",
+    bullets: [
+      "<b>工程规模与闭环</b>：App 本体 Swift 约 <b>5 万行</b>，实现 PDF 阅读、手写、点词词树、长难句拆解、AI 圈选解题/苏格拉底导师、错题本与 FSRS 间隔复习、端侧转写录音与网页转 PDF 导入。",
+      "<b>混合笔迹引擎</b>：书写中接管 Apple Pencil 240Hz 合并/预测触点，经 One Euro 平滑与阻尼压感/速度伪压感、笔锋渐变及侧锋加粗实时自绘；抬笔转逐点宽度 PKStroke 写回 PencilKit，保留原保存与撤销链路并兼容第三方主动笔。",
+      "<b>数据安全与 AI 诚实性</b>：实现流式备份格式（分块解压、CRC-32 校验、ID 重映射）、全库快照恢复与基于备份包的「最近删除」（30 天误删恢复）；处理流式 AI 截断/断流检测标注与恢复路径穿越防护。"
+    ]
+  },
+  xiaonShort: {
+    title: "学伴小N（NOVA）｜ 语音伴学与可控学习 Agent",
+    role: "产品发起与工程负责人",
+    date: "2026.10 – 至今",
+    link: "https://github.com/joey08121112-web/acc-hackathon-xiaon",
+    linkText: "GitHub 开源",
+    stack: "React / TS · Node.js · SQLite · 火山 RTC 全双工语音 · LLM 受控生成",
+    bullets: [
+      "<b>可控学习 Agent</b>：多角色分权 +「白名单模板 + 程序复算比对」防出题幻觉，分数由程序计算，报告严格引用作答证据；双代次记忆治理与按账号隔离 SQLite 存储。",
+      "<b>实时语音交互</b>：火山 RTC + 双向流式 ASR/TTS 全双工语音通话，AudioWorklet 采集 PCM，RMS 包络驱动形象嘴形；并联动《星溪镇》Godot 游戏五维训练关卡。"
+    ]
+  },
+  printShort: {
+    title: "RMW的纸间 ｜ 自营校园云打印小程序平台",
+    role: "创始人 / 全栈开发",
+    date: "2026.05 – 至今",
+    link: "https://github.com/joey08121112-web/print-shop-miniprogram",
+    linkText: "公开脱敏仓库",
+    stack: "微信小程序 · Node.js · 云函数/云托管 · Cloudflare Pages",
+    bullets: [
+      "独立开发并运营校园自助打印系统，线上订单库 <b>1,600+ 真实订单</b>；实现双打印点位分流与串行防混纸、部分彩印计价及深色重墨页像素检测。",
+      "负责 Cloudflare 网页后台与本地打印电脑队列调度，通过复合索引与查询合并解决订单增长后的统计卡顿问题。"
+    ]
+  },
+  lexnoteShort: {
+    title: "Lexnote ｜ AI 手写学习笔记 App（TRAE 大赛 Top 2000）",
+    role: "独立产品与 iOS 开发",
+    date: "2026.07 – 至今",
+    link: null,
+    stack: "Swift / SwiftUI · PDFKit / PencilKit · SwiftData · LLM API",
+    bullets: [
+      "独立完成约 5 万行 Swift 代码的考研笔记 App：混合笔迹引擎（自绘笔感+标准存储）、AI 圈选解题、词树与 FSRS 复习闭环。",
+      "设计流式备份恢复与「最近删除」数据安全体系，处理 AI 流式截断检测。"
+    ]
+  },
+  nayan: {
+    title: "个人工具 ｜ 纳言 NaYan（macOS 本地 AI 收件箱）",
+    role: "独立开发者",
+    date: "2026.08 – 2026.11",
+    link: null,
+    stack: "Tauri 2 · Rust（约 1.7 万行） · SQLite · MCP Server · macOS Accessibility",
+    bullets: [
+      "自研划词/框选 OCR 捕获、HID 层全局热键与菜单栏浮窗，编写 MCP Server（7 个工具）让 AI 助手直接写入建议并导出 Obsidian，本人日常真实沉淀使用 60+ 条目。"
+    ]
+  },
+  aidol: {
+    title: "聆 · Aidol ｜ 耳机里的随身语音助手（Android + Python）",
+    role: "核心开发者（5 人黑客松团队）",
+    date: "2026.10 – 至今",
+    link: "https://github.com/joey08121112-web/Aidol-17-ling-work",
+    linkText: "GitHub 开源",
+    stack: "Android (Java/Kotlin) · Python FastAPI · Qwen Omni · 火山流式 ASR/TTS · Rise 耳机 SDK · 高德地图 API",
+    bullets: [
+      "<b>耳机语音 Agent 闭环</b>：面向蓝牙耳机硬件打造随身语音助手，覆盖语音陪伴、会议纪要、个人记忆与<b>通勤到站提醒/导航</b>；团队完成多账号服务器版 APK 发布与后端公网部署。",
+      "<b>实时语音链路</b>：FastAPI 后端按账号隔离 SQLite，接入流式 ASR/TTS 与文本大模型，新版客户端接入 Qwen Omni 原生音频输入输出实现边录边传、实时字幕与流式播报，密钥统一收敛服务端。",
+      "<b>硬件与地图整合</b>：接入 Rise 耳机 SDK（连接/电量/佩戴状态与麦克风源区分）及高德地图路径与地点查询能力；明确区分 ≤60s 有界轮次与实时双工边界，编写验收记录。"
+    ]
+  }
+};
+
+const variants = {
+  ai: {
+    intent: "求职意向：AI 应用开发 / Agent 工程 / 大模型评测实习生",
+    projects: [common.xiaon, common.print, common.lexnote, common.nayan]
+  },
+  bigtech: {
+    intent: "求职意向：前端 / 全栈开发 / iOS 客户端开发实习生",
+    projects: [common.print, common.lexnote, common.xiaonShort, common.nayan]
+  },
+  auto: {
+    intent: "求职意向：智能座舱软件 / 车载语音交互开发实习生",
+    projects: [common.aidol, common.xiaonShort, common.print, common.lexnoteShort]
+  }
+};
+
+let currentDir = 'ai';
+
+function renderProjects(list) {
+  return list.map(p => {
+    const linkHtml = p.link ? `<a class="proj-link" href="${p.link}">${p.linkText}</a>` : '';
+    return `<div class="proj">
+      <div class="row-top">
+        <div><span class="proj-name">${p.title}</span><span class="proj-role">｜${p.role}</span>${linkHtml}</div>
+        <span class="date">${p.date}</span>
+      </div>
+      <div class="stack">${p.stack}</div>
+      <ul>${p.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
+    </div>`;
+  }).join('');
+}
+
+function setDir(dir) {
+  if (!variants[dir]) dir = 'ai';
+  currentDir = dir;
+  document.getElementById('intent').textContent = variants[dir].intent;
+  document.getElementById('projects').innerHTML = renderProjects(variants[dir].projects);
+  document.querySelectorAll('.toolbar button[data-dir]').forEach(b => {
+    b.classList.toggle('active', b.dataset.dir === dir);
+  });
+}
+
+const params = new URLSearchParams(location.search);
+const phoneEl = document.getElementById('phone');
+const durEl = document.getElementById('duration');
+
+const savedPhone = params.get('phone') || localStorage.getItem('milo_resume_phone') || '';
+const savedDur = params.get('duration') || localStorage.getItem('milo_resume_duration') || '';
+
+if (savedPhone) phoneEl.textContent = savedPhone;
+if (savedDur) durEl.textContent = savedDur;
+
+function syncPhoneStyle() {
+  phoneEl.classList.toggle('empty', phoneEl.textContent.includes('[') || phoneEl.textContent.trim() === '');
+}
+syncPhoneStyle();
+
+phoneEl.addEventListener('input', () => {
+  localStorage.setItem('milo_resume_phone', phoneEl.textContent.trim());
+  syncPhoneStyle();
+});
+durEl.addEventListener('input', () => {
+  localStorage.setItem('milo_resume_duration', durEl.textContent.trim());
+});
+
+setDir(params.get('dir') || 'ai');
+</script>
+</body>
+</html>
