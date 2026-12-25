@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>丁泽一 · 投递 Kimi 实习简历</title>
+<style>
+  :root {
+    --ink: #1d1d1f;
+    --sub: #48484a;
+    --muted: #6e6e73;
+    --accent: #0057c2;
+    --line: #d2d2d7;
+    --soft: #f5f7fa;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #e9e9ee; color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", Arial, sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .toolbar {
+    position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.9); backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--line); padding: 10px 16px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center;
+  }
+  .toolbar button {
+    border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 999px;
+    padding: 7px 14px; font-size: 13px; cursor: pointer; font-weight: 500; transition: all .15s;
+  }
+  .toolbar button.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .toolbar button.primary { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; }
+  .toolbar .tip { width: 100%; text-align: center; font-size: 12px; color: var(--muted); }
+  .sheet {
+    width: 210mm; min-height: 297mm; margin: 16px auto 40px; background: #fff; padding: 9mm 10mm 8mm;
+    box-shadow: 0 10px 40px rgba(0,0,0,.1); font-size: 8.85pt; line-height: 1.42;
+  }
+  .header { display: flex; justify-content: space-between; align-items: flex-end; gap: 12pt; border-bottom: 1.6pt solid var(--ink); padding-bottom: 5pt; margin-bottom: 6pt; }
+  h1 { font-size: 19pt; letter-spacing: .5pt; line-height: 1.1; font-weight: 700; }
+  h1 small { font-size: 10pt; font-weight: 500; color: var(--sub); margin-left: 6pt; letter-spacing: 0; }
+  .header > div:first-child { flex: 1; min-width: 0; }
+  .intent { margin-top: 4pt; font-size: 9.4pt; white-space: nowrap; font-weight: 600; color: var(--accent); }
+  .contact { text-align: right; font-size: 8.1pt; color: var(--sub); line-height: 1.55; white-space: nowrap; }
+  .contact a { color: var(--sub); text-decoration: none; }
+  .contact [contenteditable] { border-bottom: 1px dashed var(--accent); outline: none; min-width: 50px; display: inline-block; }
+  .contact [contenteditable].empty { background: #fff8dc; color: #9a6700; padding: 0 3px; border-radius: 2px; }
+
+  section { margin-top: 5.5pt; }
+  h2 { font-size: 9.6pt; font-weight: 700; letter-spacing: .5pt; margin-bottom: 3.5pt; display: flex; align-items: center; gap: 6pt; color: var(--ink); }
+  h2::after { content: ""; flex: 1; height: 0.6pt; background: var(--line); }
+
+  .row-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8pt; }
+  .edu-school { font-weight: 700; font-size: 8.8pt; }
+  .edu-detail { color: var(--sub); font-size: 8.2pt; margin-top: 1pt; }
+  .date { font-size: 8pt; color: var(--muted); white-space: nowrap; }
+
+  .proj { margin-top: 4.5pt; break-inside: avoid; }
+  .proj:first-of-type { margin-top: 1pt; }
+  .proj-name { font-weight: 700; font-size: 8.9pt; }
+  .proj-role { font-weight: 500; color: var(--sub); font-size: 8.1pt; margin-left: 4pt; }
+  .proj-link { font-size: 7.6pt; color: var(--accent); font-weight: 400; text-decoration: none; margin-left: 4pt; }
+  .stack { font-size: 8pt; color: var(--muted); margin-top: 0.5pt; }
+  ul { list-style: none; margin-top: 1.5pt; }
+  li { position: relative; padding-left: 8.5pt; margin-top: 1.2pt; color: #262628; }
+  li::before { content: "•"; position: absolute; left: 1pt; color: var(--accent); font-weight: 700; }
+  li b { font-weight: 600; color: #000; }
+  .os-box { background: var(--soft); border-left: 2.5pt solid var(--accent); padding: 4pt 7pt; border-radius: 0 4pt 4pt 0; }
+  .skills { color: var(--sub); font-size: 8.4pt; line-height: 1.45; }
+  .skills div { margin-top: 1pt; }
+  .honest { font-size: 7.6pt; color: var(--muted); margin-top: 2pt; }
+
+  @media print {
+    html, body { background: #fff; }
+    .toolbar { display: none !important; }
+    .sheet { width: auto; min-height: 0; margin: 0; padding: 0; box-shadow: none; }
+    @page { size: A4; margin: 8.5mm 10mm 8mm; }
+  }
+
+  .proj-link { white-space: nowrap; }
+  #intent { outline: none; cursor: text; }
+  #intent:hover { background: rgba(0,87,194,.05); border-radius: 2pt; }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <button data-dir="plugin" class="active" onclick="setDir('plugin')">Plugin Harness 实习生（技术）</button>
+  <button data-dir="pe" onclick="setDir('pe')">Product Engineer · AI Agent（技术）</button>
+  <button data-dir="prod" onclick="setDir('prod')">Kimi Agent 产品 / 产品创新岗</button>
+  <button class="primary" onclick="window.print()">打印 / 导出当前方向 PDF</button>
+  <div class="tip">点黄色手机号/时长直接改（自动记忆）；求职意向文字也可点击修改。投不同岗务必先看时长要求并填真实可实习时间。</div>
+</div>
+
+<div class="sheet">
+  <div class="header">
+    <div>
+      <h1>丁泽一 <small>milo</small></h1>
+      <div class="intent" id="intent" contenteditable="true"></div>
+    </div>
+    <div class="contact">
+      <div>电话：<span id="phone" contenteditable="true">[点击填写手机号]</span> ｜ 微信：milo-axel</div>
+      <div>邮箱：joey08121112@gmail.com ｜ GitHub：<a href="https://github.com/joey08121112-web">joey08121112-web</a></div>
+      <div>作品集：joey08121112-web.github.io ｜ 时长：<span id="duration" contenteditable="true">[填真实时长]</span></div>
+    </div>
+  </div>
+
+  <section>
+    <h2>教育背景</h2>
+    <div class="row-top"><span class="edu-school">河北东方学院 · 人工智能学院 · 软件工程（本科）</span><span class="date">2024.09 – 2028.06（预计）</span></div>
+    <div class="edu-detail">荣誉：<b>抖音 TRAE 创造力大赛 Top 2000「先锋探索者」</b>（3 万+ 报名，前 7%）｜ Base 廊坊（可赴北京实习），目标城市北京 / 上海</div>
+  </section>
+
+  <section>
+    <h2>开源贡献</h2>
+    <div class="os-box">
+      <div class="row-top"><span class="proj-name">OceanBase seekdb（官方 AI 原生向量数据库）C++ SQL 优化 PR #2380 <span class="proj-role">（评审中，CLA 已签）</span></span><a class="proj-link" href="https://github.com/oceanbase/seekdb/pull/2380">PR 链接</a></div>
+      <div>修复官方 issue #1489 重复 OR 条件导致 HNSW 向量下推检索最高退化 <b>71 倍</b>问题：在 <code>ObPushdownFilterConstructor</code> 计划阶段用 <code>same_as()</code> 做幂等去重并附回归测试，响应评审排除 Runtime Filter 误判边界。</div>
+    </div>
+  </section>
+
+  <section>
+    <h2 id="proj-h">项目与 Agent 实践</h2>
+    <div id="projects"></div>
+  </section>
+
+  <section>
+    <h2>AI 工具与工程素养</h2>
+    <div class="skills" id="skills"></div>
+  </section>
+</div>
+
+<script>
+const common = {
+  openclawSkill: {
+    title: "个人 Agent 工作流与自建 Skill 体系（非单一软件项目）",
+    role: "设计者与实践者",
+    date: "2026.08 – 至今",
+    link: "https://github.com/joey08121112-web/ai-agent-se-learning-rules",
+    linkText: "开源 AGENTS.md 规则仓",
+    stack: "OpenClaw / Claude Code / Codex / ZCode / Kimi Code · Agent Skills (SKILL.md) · MCP · 会话审计脚本",
+    bullets: [
+      "<b>自建 27 个可调用 Skill 包</b>：用结构化蒸馏流程把 4 本书拆成 <b>27 个独立 SKILL.md 技能目录</b>（如事实核查、学习引擎、现实审计），按场景触发而非单一长 Prompt，并配套测试题与本地检索页。",
+      "<b>OpenClaw 多 Agent 实战</b>：本机配置过 13 个不同职责的 Agent 目录与 900+ 历史会话文件，曾用其跑《斗破苍穹》成长机制四阶段长线研究；跨平台迁移 ZCode 时用「冻结输入文件 + 交接总览」代替历史全文续传，保证阶段结论不失真。",
+      "<b>Agent 审计脚本</b>：编写 <code>extract_user_msgs.py</code> 只读解析数百 MB 的模型交互日志，按单调增长分段并滤除压缩指令噪声，专门抽取用户原始要求供独立审核 Agent 核对执行偏差。"
+    ]
+  },
+  printAPI: {
+    title: "RMW的纸间 ｜ 校园云打印平台（第三方 API 与状态机工程）",
+    role: "创始人 / 全栈开发与线上运维",
+    date: "2026.05 – 至今",
+    link: "https://github.com/joey08121112-web/print-shop-miniprogram",
+    linkText: "公开脱敏仓库",
+    stack: "Node.js · 微信云函数 / 云托管 Docker · 腾讯云数据万象 CI API · Cloudflare Pages · SQLite/云数据库",
+    bullets: [
+      "<b>第三方 API 集成与容错降级</b>：接入腾讯云数据万象文档转换、云托管自研 PDF 处理容器（pdftoppm/PPM 解析）、订阅消息与地图等外部服务；主通道失败自动回退自建转换器，处理限流、超时与脏数据回退。",
+      "<b>真实规模下的质量责任</b>：线上订单库 <b>1,600+ 真实订单</b>。坚持「代码可由 Agent 写，质量不能由 Agent 代责」：服务端独立重算价格与页数、锁防并发超发；累计线上订单增长后通过 9 个复合索引与原子查询总览消除账本新旧混拼。",
+      "<b>插件式共享模块架构</b>：将计价、派单、打印锁抽成纯函数共享模块同步至 36 个部署副本并以 SHA-256 校验一致性，配套 20+ 测试脚本覆盖正常、异常与越权场景。"
+    ]
+  },
+  nayanMCP: {
+    title: "纳言 NaYan ｜ MCP Server 与浏览器插件工具链",
+    role: "独立设计与开发",
+    date: "2026.08 – 2026.11",
+    link: "https://github.com/joey08121112-web/nayan",
+    linkText: "早期开源快照",
+    stack: "MCP (stdio JSON-RPC 2.0) · Chrome Manifest V3 扩展 · Tauri 2 / Rust · SQLite",
+    bullets: [
+      "<b>自研 MCP Server（7 个工具）</b>：为 AI 编程助手提供 <code>add_suggestion</code>（支持批量）/ <code>set_steps</code> / <code>update_step</code> 等结构化工具接口，自动携带来源工具与工作区元数据，让 Agent 直接读写本地收件箱（本机 MCP 进程日常常驻运行）。",
+      "<b>浏览器插件与本地桥接服务</b>：开发 MV3 扩展实现划词捕获，配套零依赖本地 Node 同步服务（仅开放白名单字段、主库缺失即拒绝启动不擅自建表），保证多端 schema 单一权威。",
+      "<b>把「防误触」写进工具设计</b>：发现豆包语音输入法通过剪贴板注入文字导致工具误触发后，将自动剪贴板通道改为默认关闭 + HUD 确认入库，并提供回归测试夹具隔离测试库。"
+    ]
+  },
+  xiaonHarness: {
+    title: "学伴小N（NOVA）｜ 受控学习 Agent 与 Harness 设计",
+    role: "产品发起与工程负责人（团队 2 名数学研究生负责教研）",
+    date: "2026.10 – 至今",
+    link: "https://github.com/joey08121112-web/acc-hackathon-xiaon",
+    linkText: "GitHub 开源",
+    stack: "React / TypeScript · Node.js · SQLite · Tool Calling · 火山 RTC 双向流式语音",
+    bullets: [
+      "<b>工具链与权限边界</b>：专业模式围绕 record_stuck_point / grade_attempt 等工具接口组织调用，模型只产出白名单参数，服务端程序独立复算校验结果后再写入不可变题面，把幻觉挡在执行链之外。",
+      "<b>长程状态与自我校正</b>：以 SQLite 学习事实为准、localStorage 仅作恢复缓存；请求带 operationId 幂等，失败可原请求重试；区分首次独立完成与提示后完成，把暴露快照作为后续反馈输入。",
+      "<b>记忆与上下文治理</b>：设计双代次记忆机制，学生更正/停用偏好后立即作用于后续上下文，且不把偏好开关当作删除必要学习记录；旧通用聊天 9 个入口在前后端双层拦截退役。"
+    ]
+  },
+  printProd: {
+    title: "RMW的纸间 ｜ 0→1 上线并真实运营的产品（自动与人的决策分工）",
+    role: "创始人 / 产品与全栈负责人",
+    date: "2026.05 – 至今",
+    link: "https://github.com/joey08121112-web/print-shop-miniprogram",
+    linkText: "公开脱敏仓库",
+    stack: "微信小程序 · Node.js 云函数 · 云托管 Docker · Cloudflare Pages 后台",
+    bullets: [
+      "<b>0→1 到 1,600+ 真实订单</b>：从自己被微信接单消息淹没的真实痛点出发，独立定义并完成学生端、店主后台、打印电脑助手三端上线运营，不是 Demo 而是每天履约的生意。",
+      "<b>自动与人工的边界取舍</b>：自动打印不是无脑全开——小于金额上限小单自动 FIFO，大单仅空闲独占才自动打，店主退回的单绝不自动抢，硬件异常自动停手；取消审核并排展示「已打印状态」与「同意/不同意」，避免误消已印好单。",
+      "<b>基于平台约束的快速变通</b>：个人主体无法接微信支付商户号时，设计线下结算模式让顾客端隐藏付款码以过审运营，先跑通真实价值再迭代。"
+    ]
+  },
+  nayanProd: {
+    title: "纳言 NaYan ｜ 对「人如何与 Agent 协作」的原型回答",
+    role: "独立产品与设计",
+    date: "2026.08 – 2026.11",
+    link: "https://github.com/joey08121112-web/nayan",
+    linkText: "早期开源快照",
+    stack: "产品哲学与原型验证 · Tauri 2 / Rust · macOS 原生交互 · HTML 交互稿",
+    bullets: [
+      "<b>收纳与执行分离</b>：针对 AI 建议「存下来就背上任务焦虑」的问题提出「建议 ≠ 任务」——进箱排队但一次只照亮一条、无红点催促，让 Agent 时代的工具顺从人的节奏而非制造负担。",
+      "<b>用户掌控感优先</b>：把可能打扰人的自动通道默认关闭（如剪贴板监听），改为轻量 HUD 由人决定收不收；保留一键跳回来源窗口追溯上下文，Agent 只搭手不越权替用户做最终决策。",
+      "<b>原型而非文档</b>：侧栏与动效改版先产出 3–6 个可点击切换的 HTML 对比稿（含深浅色、参数滑杆与动效演示）自己上手体验拍板后再写代码。"
+    ]
+  },
+  lexnoteUI: {
+    title: "Lexnote ｜ 高审美交互细节与 iPad 工程落地",
+    role: "独立产品与 iOS 开发",
+    date: "2026.07 – 至今",
+    link: null,
+    stack: "SwiftUI / PencilKit · Liquid Glass 原生控件 · 实时笔迹渲染",
+    bullets: [
+      "独立打造约 5 万行 Swift 的 iPad 笔记：坚持用 Apple 原生工具盘与系统分段控件保证系统级手感，自研笔迹层做笔锋过渡；做透视气泡时经真机校准透明度 ≥0.3 保证浅底可读，获 TRAE 大赛 Top 2000。"
+    ]
+  },
+  aesthetic: {
+    title: "跨产品审美与设计系统实践",
+    role: "独立设计",
+    date: "2026",
+    link: "https://joey08121112-web.github.io/",
+    linkText: "个人作品集",
+    stack: "设计 Token · 交互原型 HTML · 视觉走查（Design QA）",
+    bullets: [
+      "在多个产品中沉淀一致的纸感文具审美（暖米纸 #F5F4ED、瓷白 #FFFDF9、赤陶强调色 #B85B3B、Georgia 衬线数字与轻字重标题，拒绝大面积高饱和色块），并通过双图对比 Design QA 校准还原度。"
+    ]
+  }
+};
+
+const skillsMap = {
+  plugin: `<div><b>开发基础</b>：TypeScript / Node.js、Python（脚本与后端编排）、JSON / REST API、Git 与 GitHub PR 流程、SQL（SQLite 索引与查询实战）；具备代码审查、异常边界测试与独立排障习惯。</div>
+  <div><b>AI 协作与审美</b>：日常使用 Claude Code / Codex / ZCode / Kimi Code 开发真实产品；信奉「代码可由 Agent 生成，质量不能由 Agent 代责」，测试结论必须有真实运行证据，不把 mock 通过写成端到端验收。</div>
+  <div class="honest">补充附件：《我的 AI 工具使用记录与 Harness 观察》含本机真实用量统计与可交互改进原型，随简历一并附上。</div>`,
+  pe: `<div><b>全栈与技术</b>：TypeScript / React / Node.js、Swift（约 5 万行工程经验）、Python 脚本、SQLite 数据建模与 SQL；熟悉 Prompt/Tool/Skill 组织、上下文压缩与多 Agent 协作。</div>
+  <div><b>多模态与工具链</b>：实践 HyperFrames / Remotion 等 AI 视频动效生成 Skill 与视频拆解技能；熟悉火山 RTC 实时语音链路；长期使用 OpenClaw / Claude Code / Codex / ZCode，近期迁入 Kimi Code Desktop。</div>
+  <div class="honest">补充附件：《我的 AI 工具使用记录与 Harness 观察》含本机 7,010 万 Token Goal 实测、各 Agent 工具优缺点锐评与可交互原型。</div>`,
+  prod: `<div><b>产品与原型</b>：习惯用 HTML 交互原型替代文档表达观点；有真实用户增长与履约体感，会为一个按钮文案、弹窗按钮字数（≤4 字）、动效节奏和透视线反复调参。</div>
+  <div><b>AI 技术理解</b>：理解 Agent Loop、Tool Calling、Context 组织与失败模式，能看懂 SQL 与全栈数据流，与技术团队讨论延迟、失败率与成本约束时有工程共同语言。</div>
+  <div class="honest">补充附件：《我的 AI 工具使用记录与 Harness 观察》（含本机真实用量截图、AI 产品优缺点拆解与可交互原型）。</div>`
+};
+
+const variants = {
+  plugin: {
+    intent: "求职意向：Kimi Plugin Harness 实习生（北京 / 上海）",
+    projects: [common.nayanMCP, common.printAPI, common.xiaonHarness, common.openclawSkill],
+    skills: skillsMap.plugin
+  },
+  pe: {
+    intent: "求职意向：Product Engineer Intern（AI Agent 方向）",
+    projects: [common.xiaonHarness, common.openclawSkill, common.printAPI, common.lexnoteUI],
+    skills: skillsMap.pe
+  },
+  prod: {
+    intent: "求职意向：Kimi Agent 产品工程师（实习）",
+    projects: [common.printProd, common.nayanProd, common.xiaonHarness, common.aesthetic],
+    skills: skillsMap.prod
+  }
+};
+
+let currentDir = 'plugin';
+function renderProjects(list) {
+  return list.map(p => {
+    const linkHtml = p.link ? `<a class="proj-link" href="${p.link}">${p.linkText}</a>` : '';
+    return `<div class="proj">
+      <div class="row-top"><div><span class="proj-name">${p.title}</span><span class="proj-role">｜${p.role}</span>${linkHtml}</div><span class="date">${p.date}</span></div>
+      <div class="stack">${p.stack}</div>
+      <ul>${p.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
+    </div>`;
+  }).join('');
+}
+function setDir(dir) {
+  if (!variants[dir]) dir = 'plugin';
+  currentDir = dir;
+  document.getElementById('intent').textContent = variants[dir].intent;
+  document.getElementById('projects').innerHTML = renderProjects(variants[dir].projects);
+  document.getElementById('skills').innerHTML = variants[dir].skills;
+  document.querySelectorAll('.toolbar button[data-dir]').forEach(b => b.classList.toggle('active', b.dataset.dir === dir));
+}
+
+const params = new URLSearchParams(location.search);
+const phoneEl = document.getElementById('phone'), durEl = document.getElementById('duration');
+const savedPhone = params.get('phone') || localStorage.getItem('milo_resume_phone') || '';
+const savedDur = params.get('duration') || localStorage.getItem('milo_resume_kimi_duration') || '';
+if (savedPhone) phoneEl.textContent = savedPhone;
+if (savedDur) durEl.textContent = savedDur;
+function syncStyle() { phoneEl.classList.toggle('empty', phoneEl.textContent.includes('[')); durEl.classList.toggle('empty', durEl.textContent.includes('[')); }
+durEl.classList.add('empty');
+syncStyle();
+phoneEl.addEventListener('input', () => { localStorage.setItem('milo_resume_phone', phoneEl.textContent.trim()); syncStyle(); });
+durEl.addEventListener('input', () => { localStorage.setItem('milo_resume_kimi_duration', durEl.textContent.trim()); syncStyle(); });
+setDir(params.get('dir') || 'plugin');
+</script>
+</body>
+</html>
