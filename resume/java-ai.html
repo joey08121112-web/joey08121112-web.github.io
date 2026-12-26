@@ -130,14 +130,14 @@
 <script>
 const items = {
   jiujiu: {
-    title: "大型 Spring Boot 3 开源工程源码精读与链路调试（学习实践）",
+    title: "Spring Boot 3 大型全栈工程源码精读与链路调试（受邀学习实践）",
     role: "源码学习与链路验证",
     date: "2026.11 – 2026.12",
     link: null,
-    tag: "非自研项目，真实学习过程",
+    tag: "受邀私有仓库学习，非本人独立开发",
     stack: "Spring Boot 3 · Spring Security / Session · JPA + PostgreSQL · Redis · Flyway · WebFlux(SSE) / WebSocket · Milvus · Docker",
     bullets: [
-      "<b>全链路断点跟踪</b>：在约 505 个 Java 类的工程里用 IDEA Debug 走通「邮箱登录（Controller→Service→Redis Session 写入时机与 Session ID 变化）→ Security 门卫 → createSession → 发消息 SSE 换线程流式输出 → <code>ChatContextBuilder</code> 组装上下文（长期记忆占位符注入、历史消息与天气/RAG 可选拼装）」。",
+      "<b>全链路断点跟踪</b>：在受邀协作的私有工程（约 505 个 Java 类）里用 IDEA Debug 走通「邮箱登录（Controller→Service→Redis Session 写入时机与 Session ID 变化）→ Security 门卫 → createSession → 发消息 SSE 换线程流式输出 → <code>ChatContextBuilder</code> 组装上下文（长期记忆占位符注入、历史消息与天气/RAG 可选拼装）」。",
       "<b>环境与模型接入实操</b>：自己在 <code>.env.local</code> 接入新大模型并重启后端验证生效（踩过 base-url 拼接重复 <code>/v1</code> 的坑）；配置火山流式 ASR 与 TTS（seed-tts-2.0）参数环境并学习语音电话调用链。",
       "<b>源码审计与问题定位</b>：核对源码纠正过时文档描述（定位到记忆抽取由定时器加静默窗口批量执行、开关在关系档案上），推演事务 rollback-only 重试风险；熟悉断点 Suspend 策略对后端并发请求的影响。"
     ]
@@ -194,10 +194,10 @@ const items = {
 const skillsMap = {
   nio: `<div><b>后端与组件</b>：熟悉 Java 基础与 Spring Boot 三层架构（IoC/DI、构造器注入、JPA/SQL、Security 登录链路断点调试）；有 Node.js 生产级工单系统经验；了解 Redis 缓存/会话、Docker 容器部署、消息/异步通知机制与 Git 分支协作。</div>
   <div><b>AI 工程</b>：熟练使用 OpenAI 兼容大模型 API 与 Prompt 优化、Function Calling 与自研多 Agent 状态流编排；理解 LangGraph「状态图（State/Node/Edge）与条件路由」思想（正结合项目实践框架写法）；熟悉向量检索/RAG 与效果评测。</div>
-  <div style="font-size:7.6pt;color:#6e6e73">协作方式说明：需求、规则与验收由本人把控，代码实现与 AI 编程工具（Claude Code / Codex / ZCode）深度协同完成，本人负责代码审查、测试验证与线上排障。jiujiu 为开源工程源码精读实践，非本人独立开发。</div>`,
+  <div style="font-size:7.6pt;color:#6e6e73">协作方式说明：需求、规则与验收由本人把控，代码实现与 AI 编程工具（Claude Code / Codex / ZCode）深度协同完成，本人负责代码审查、测试验证与线上排障。jiujiu 为受邀协作学习的私有工程，非本人独立开发。</div>`,
   agentapp: `<div><b>Agent 与编程</b>：深度使用 Claude Code / Codex / Kimi Code（本机 Agent 会话留存数 GB）；具备 TypeScript/Node.js、Python 脚本与 Java 后端链路阅读能力，能独立完成从原型到上线的小型系统并审查 AI 代码。</div>
   <div><b>产品与作品</b>：拥有 0→1 上线获真实用户使用的完整经历（1,600+ 订单）；自建 27 个带测试题的 Skill 技能包与 MCP Server；擅长写可交互 HTML 原型并把使用体感沉淀为可复现测试。</div>
-  <div style="font-size:7.6pt;color:#6e6e73">协作方式说明：产品定义、规则拍板与质量验收由本人负责，代码实现与 AI Agent 深度协同，测试结论均以真实运行为准。jiujiu 为开源工程源码精读实践，非本人独立开发。</div>`
+  <div style="font-size:7.6pt;color:#6e6e73">协作方式说明：产品定义、规则拍板与质量验收由本人负责，代码实现与 AI Agent 深度协同，测试结论均以真实运行为准。jiujiu 为受邀协作学习的私有工程，非本人独立开发。</div>`
 };
 
 const variants = {
