@@ -105,7 +105,7 @@
   <section>
     <h2>教育背景</h2>
     <div class="row-top"><span class="edu-school">河北东方学院 · 人工智能学院 · 软件工程（本科）</span><span class="date">2024.09 – 2028.06（预计）</span></div>
-    <div class="edu-detail">荣誉：<b>抖音 TRAE 创造力大赛 Top 2000「先锋探索者」</b>（3 万+ 报名，前 7%）｜ 可在上海 / 北京 / 深圳实习</div>
+    <div class="edu-detail">荣誉：<b>抖音 TRAE 创造力大赛 Top 2000「先锋探索者」</b>（3 万+ 报名，前 7%）｜ <span id='cities'>可在上海 / 北京 / 深圳实习</span></div>
   </section>
 
   <section>
@@ -203,11 +203,13 @@ const skillsMap = {
 const variants = {
   nio: {
     intent: "求职意向：冬季实习-AI 软件研发工程师（蔚来冬季实习生招募）",
+    cities: '可在上海 / 合肥实习（北京岗位亦可沟通）',
     projects: [items.printBackend, items.xiaonAgent, items.jiujiu],
     skills: skillsMap.nio
   },
   agentapp: {
     intent: "求职意向：Agent 开发实习生 / AI 产品与多模态交互实习",
+    cities: '可在北京 / 上海 / 深圳实习',
     projects: [items.xiaonMulti, items.jiujiu, items.xiaonAgent, items.nayanMCPShort],
     skills: skillsMap.agentapp
   }
@@ -229,6 +231,7 @@ function setDir(dir) {
   if (!variants[dir]) dir = 'nio';
   currentDir = dir;
   document.getElementById('intent').textContent = variants[dir].intent;
+  document.getElementById('cities').textContent = variants[dir].cities;
   document.getElementById('projects').innerHTML = renderProjects(variants[dir].projects);
   document.getElementById('skills').innerHTML = variants[dir].skills;
   document.querySelectorAll('.toolbar button[data-dir]').forEach(b => b.classList.toggle('active', b.dataset.dir === dir));
