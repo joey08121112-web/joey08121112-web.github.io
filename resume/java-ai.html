@@ -85,6 +85,7 @@
 <div class="toolbar">
   <button data-dir="nio" class="active" onclick="setDir('nio')">蔚来 AI 软件研发工程师（Java/Spring Boot + AI）</button>
   <button data-dir="agentapp" onclick="setDir('agentapp')">大模型厂商 · Agent 开发 / 应用与产品</button>
+  <button data-dir="voicepm" onclick="setDir('voicepm')">小米 / 百度 · 语音与 AI 产品方向</button>
   <button class="primary" onclick="window.print()">打印 / 导出当前方向 PDF</button>
   <div class="tip">点击黄色手机号、实习时长或蓝色求职意向可直接编辑（自动保存在本机）。导出前务必填真实可实习时长。</div>
 </div>
@@ -191,10 +192,63 @@ const items = {
   }
 };
 
+
+items.voiceAidol = {
+  title: "聆 · Aidol ｜ 智能硬件语音交互产品（耳机里的语音 Agent）",
+  role: "核心开发与场景产品设计（5 人团队）",
+  date: "2026.10 – 至今",
+  link: "https://github.com/joey08121112-web/Aidol-17-ling-work",
+  linkText: "GitHub 开源",
+  stack: "语音交互体验设计 · Qwen Omni / 豆包流式 ASR/TTS · Rise 耳机 SDK · 高德地图场景工具 · FastAPI",
+  bullets: [
+    "<b>语音感知体验打磨</b>：负责耳机语音交互链路体验设计与实现——边录边传、实时中间识别文字上屏、流式语音播报与打断等待优化，把抽象的「语音延迟与识别不确定感」转化为用户可感知的反馈。",
+    "<b>真实场景与竞品对比</b>：定义工作记录、会议纪要、通勤提醒与导航四大场景，接入地图/天气/搜索工具让语音从「聊天」走向「办事」；持续跟踪语音交互竞品，整理体验问题与边界清单。",
+    "<b>问题定位与验收边界</b>：建立无 Key 环境 mock 测试与实测验收清单，严格区分「识别返回音频」与「真实听音体验通过」，不把未验真机的硬件功能写成已完成。"
+  ]
+};
+items.xiaonEval = {
+  title: "学伴小N ｜ 多模态 AI 产品策略与效果评测体系",
+  role: "产品发起与工程负责人",
+  date: "2026.10 – 至今",
+  link: "https://github.com/joey08121112-web/acc-hackathon-xiaon",
+  linkText: "GitHub 开源",
+  stack: "AI 产品策略 · Benchmark 与评测集设计 · Bad Case 归因 · Prompt / Context 优化 · 家长与学生多角色体验",
+  bullets: [
+    "<b>定义「什么是好效果」</b>：将模型输出的评估拆为「受控事实 / 个人推断 / 尚待验证问题」三类，严格区分首次独立完成与提示下完成，避免模型自评高分造成的虚假繁荣。",
+    "<b>Bad Case 驱动迭代</b>：针对模型误判数学等价写法（如把 4*a+2 判错）、过早宣布完成等真实失败案例建立回归测试用例，通过「白名单参数 + 程序复算」策略修复并验证通过率。",
+    "<b>深度竞品拆解习惯</b>：完成 30 款 AI 记忆产品调研及 Gaganote/BBNotes 等竞品功能拆解，用带图 HTML 报告把复杂技术差异讲清楚并指导自家产品设计。"
+  ]
+};
+items.printPm = {
+  title: "RMW的纸间 ｜ 复杂业务流程产品化与数据分析（SQL 实战）",
+  role: "创始人 / 产品负责人",
+  date: "2026.05 – 至今",
+  link: "https://github.com/joey08121112-web/print-shop-miniprogram",
+  linkText: "公开仓库",
+  stack: "需求抽象与 PRD · 规则与流程设计 · SQL 数据查询与统计指标 · 真实用户反馈闭环",
+  bullets: [
+    "<b>把模糊痛点拆成规则</b>：把门店每天靠私聊沟通的非标打印需求，抽象为计价、分流、权限、取消审核等清晰业务规则并推动上线，线上订单库累计 1,600+ 真实订单。",
+    "<b>数据口径与 SQL 能力</b>：会写 SQL 查询与统计核对数据，统一账本「已收/待收/待分」指标口径；针对统计查询慢（7.7–9.2s）推动加 9 个复合索引与聚合优化。",
+    "<b>体验细节取舍</b>：根据店主真实痛点上线「取消订单并排显示已印状态 + 同意/不同意按钮」「完整操作时间线」等功能，减少误操作与客诉。"
+  ]
+};
+items.pmProto = {
+  title: "个人产品与设计方法补充 ｜ 原型先行与审美判断",
+  role: "独立开发者",
+  date: "2026",
+  link: "https://joey08121112-web.github.io/",
+  linkText: "个人作品集",
+  stack: "PRD 与流程图 · HTML/React 可交互高保真原型 · Apple 原生设计规范",
+  bullets: ["做新功能前习惯先出 3 案可点击 HTML 原型（含真实数据状态切换）体验拍板再开发；主力产品 Lexnote 获抖音 TRAE 大赛 Top 2000（前 7%）。"]
+};
+
 const skillsMap = {
   nio: `<div><b>后端与组件</b>：熟悉 Java 基础与 Spring Boot 三层架构（IoC/DI、构造器注入、JPA/SQL、Security 登录链路断点调试）；有 Node.js 生产级工单系统经验；了解 Redis 缓存/会话、Docker 容器部署、消息/异步通知机制与 Git 分支协作。</div>
   <div><b>AI 工程</b>：熟练使用 OpenAI 兼容大模型 API 与 Prompt 优化、Function Calling 与自研多 Agent 状态流编排；理解 LangGraph「状态图（State/Node/Edge）与条件路由」思想（正结合项目实践框架写法）；熟悉向量检索/RAG 与效果评测。</div>
   <div style="font-size:7.6pt;color:#6e6e73">协作方式说明：需求、规则与验收由本人把控，代码实现与 AI 编程工具（Claude Code / Codex / ZCode）深度协同完成，本人负责代码审查、测试验证与线上排障。jiujiu 为受邀协作学习的私有工程，非本人独立开发。</div>`,
+  voicepm: `<div><b>AI 产品硬技能</b>：熟练使用 SQL 进行基础数据查询与统计核对；熟悉 Prompt 设计、Function Calling/RAG 基本原理与 Agent 评测方法；能写结构化 PRD、画流程图并直接产出可运行的 HTML/React 原型。</div>
+  <div><b>热爱与体感</b>：小米深度用户（米粉，参加过小米家宴与新起点发布会），日常高频使用小爱及多款语音 AI；深度使用 ChatGPT / Claude / Kimi / Claude Code / Codex，习惯用真实使用记录和竞品拆解说话。</div>
+  <div style="font-size:7.6pt;color:#6e6e73">协作方式说明：产品定义与规则取舍由本人主导，原型与技术验证与 AI 工具协同完成。聆·Aidol 为 5 人团队项目，本人承担语音链路开发与场景体验设计。</div>`,
   agentapp: `<div><b>Agent 与编程</b>：深度使用 Claude Code / Codex / Kimi Code（本机 Agent 会话留存数 GB）；具备 TypeScript/Node.js、Python 脚本与 Java 后端链路阅读能力，能独立完成从原型到上线的小型系统并审查 AI 代码。</div>
   <div><b>产品与作品</b>：拥有 0→1 上线获真实用户使用的完整经历（1,600+ 订单）；自建 27 个带测试题的 Skill 技能包与 MCP Server；擅长写可交互 HTML 原型并把使用体感沉淀为可复现测试。</div>
   <div style="font-size:7.6pt;color:#6e6e73">协作方式说明：产品定义、规则拍板与质量验收由本人负责，代码实现与 AI Agent 深度协同，测试结论均以真实运行为准。jiujiu 为受邀协作学习的私有工程，非本人独立开发。</div>`
@@ -206,6 +260,12 @@ const variants = {
     cities: '可在上海 / 合肥实习（北京岗位亦可沟通）',
     projects: [items.printBackend, items.xiaonAgent, items.jiujiu],
     skills: skillsMap.nio
+  },
+  voicepm: {
+    intent: "求职意向：语音产品经理 / AI 产品经理实习生",
+    cities: '可在北京 / 上海实习',
+    projects: [items.voiceAidol, items.xiaonEval, items.printPm, items.pmProto],
+    skills: skillsMap.voicepm
   },
   agentapp: {
     intent: "求职意向：Agent 开发实习生 / AI 产品与多模态交互实习",
