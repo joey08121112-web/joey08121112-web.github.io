@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>丁泽一 · Java/Spring Boot 与 AI 应用方向实习简历</title>
+<style>
+  :root {
+    --ink: #1d1d1f;
+    --sub: #48484a;
+    --muted: #6e6e73;
+    --accent: #0057c2;
+    --line: #d2d2d7;
+    --soft: #f5f7fa;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #e9e9ee; color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", Arial, sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .toolbar {
+    position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.9); backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--line); padding: 10px 16px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center;
+  }
+  .toolbar button {
+    border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 999px;
+    padding: 7px 14px; font-size: 13px; cursor: pointer; font-weight: 500; transition: all .15s;
+  }
+  .toolbar button.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .toolbar button.primary { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; }
+  .toolbar .tip { width: 100%; text-align: center; font-size: 12px; color: var(--muted); }
+  .sheet {
+    width: 210mm; min-height: 297mm; margin: 16px auto 40px; background: #fff; padding: 9mm 10mm 8mm;
+    box-shadow: 0 10px 40px rgba(0,0,0,.1); font-size: 8.85pt; line-height: 1.42;
+  }
+  .header { display: flex; justify-content: space-between; align-items: flex-end; gap: 12pt; border-bottom: 1.6pt solid var(--ink); padding-bottom: 5pt; margin-bottom: 6pt; }
+  h1 { font-size: 19pt; letter-spacing: .5pt; line-height: 1.1; font-weight: 700; }
+  h1 small { font-size: 10pt; font-weight: 500; color: var(--sub); margin-left: 6pt; letter-spacing: 0; }
+  .header > div:first-child { flex: 1; min-width: 0; }
+  .intent { margin-top: 4pt; font-size: 9.4pt; white-space: nowrap; font-weight: 600; color: var(--accent); }
+  .contact { text-align: right; font-size: 8.1pt; color: var(--sub); line-height: 1.55; white-space: nowrap; }
+  .contact a { color: var(--sub); text-decoration: none; }
+  .contact [contenteditable] { border-bottom: 1px dashed var(--accent); outline: none; min-width: 50px; display: inline-block; }
+  .contact [contenteditable].empty { background: #fff8dc; color: #9a6700; padding: 0 3px; border-radius: 2px; }
+
+  section { margin-top: 5.5pt; }
+  h2 { font-size: 9.6pt; font-weight: 700; letter-spacing: .5pt; margin-bottom: 3.5pt; display: flex; align-items: center; gap: 6pt; color: var(--ink); }
+  h2::after { content: ""; flex: 1; height: 0.6pt; background: var(--line); }
+
+  .row-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8pt; }
+  .edu-school { font-weight: 700; font-size: 8.8pt; }
+  .edu-detail { color: var(--sub); font-size: 8.2pt; margin-top: 1pt; }
+  .date { font-size: 8pt; color: var(--muted); white-space: nowrap; }
+
+  .proj { margin-top: 4.5pt; break-inside: avoid; }
+  .proj:first-of-type { margin-top: 1pt; }
+  .proj-name { font-weight: 700; font-size: 8.9pt; }
+  .proj-role { font-weight: 500; color: var(--sub); font-size: 8.1pt; margin-left: 4pt; }
+  .proj-link { font-size: 7.6pt; color: var(--accent); font-weight: 400; text-decoration: none; margin-left: 4pt; }
+  .stack { font-size: 8pt; color: var(--muted); margin-top: 0.5pt; }
+  ul { list-style: none; margin-top: 1.5pt; }
+  li { position: relative; padding-left: 8.5pt; margin-top: 1.2pt; color: #262628; }
+  li::before { content: "•"; position: absolute; left: 1pt; color: var(--accent); font-weight: 700; }
+  li b { font-weight: 600; color: #000; }
+  .os-box { background: var(--soft); border-left: 2.5pt solid var(--accent); padding: 4pt 7pt; border-radius: 0 4pt 4pt 0; }
+  .skills { color: var(--sub); font-size: 8.4pt; line-height: 1.45; }
+  .skills div { margin-top: 1pt; }
+  .honest { font-size: 7.6pt; color: var(--muted); margin-top: 2pt; }
+
+  @media print {
+    html, body { background: #fff; }
+    .toolbar { display: none !important; }
+    .sheet { width: auto; min-height: 0; margin: 0; padding: 0; box-shadow: none; }
+    @page { size: A4; margin: 8.5mm 10mm 8mm; }
+  }
+
+  .proj-link { white-space: nowrap; }
+  #intent { outline: none; cursor: text; }
+  #intent:hover { background: rgba(0,87,194,.05); border-radius: 2pt; }
+
+  .proj-link { white-space: nowrap; }
+  #intent { outline: none; cursor: text; }
+  .study-tag { display:inline-block; font-size:7.4pt; color:#8a4b2f; background:#F5E6DF; border-radius:3pt; padding:0 4pt; margin-left:3pt; vertical-align:1pt;}
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <button data-dir="nio" class="active" onclick="setDir('nio')">蔚来 AI 软件研发工程师（Java/Spring Boot + AI）</button>
+  <button data-dir="agentapp" onclick="setDir('agentapp')">大模型厂商 · Agent 开发 / 应用与产品</button>
+  <button class="primary" onclick="window.print()">打印 / 导出当前方向 PDF</button>
+  <div class="tip">点击黄色手机号、实习时长或蓝色求职意向可直接编辑（自动保存在本机）。导出前务必填真实可实习时长。</div>
+</div>
+
+<div class="sheet">
+  <div class="header">
+    <div>
+      <h1>丁泽一 <small>milo</small></h1>
+      <div class="intent" id="intent" contenteditable="true"></div>
+    </div>
+    <div class="contact">
+      <div>电话：<span id="phone" contenteditable="true">[点击填写手机号]</span> ｜ 微信：milo-axel</div>
+      <div>邮箱：joey08121112@gmail.com ｜ GitHub：<a href="https://github.com/joey08121112-web">joey08121112-web</a></div>
+      <div>作品集：joey08121112-web.github.io ｜ 时长：<span id="duration" contenteditable="true">[填真实时长]</span></div>
+    </div>
+  </div>
+
+  <section>
+    <h2>教育背景</h2>
+    <div class="row-top"><span class="edu-school">河北东方学院 · 人工智能学院 · 软件工程（本科）</span><span class="date">2024.09 – 2028.06（预计）</span></div>
+    <div class="edu-detail">荣誉：<b>抖音 TRAE 创造力大赛 Top 2000「先锋探索者」</b>（3 万+ 报名，前 7%）｜ 可在上海 / 北京 / 深圳实习</div>
+  </section>
+
+  <section>
+    <h2>开源贡献</h2>
+    <div class="os-box">
+      <div class="row-top"><span class="proj-name">OceanBase seekdb（官方 AI 原生向量数据库）SQL 优化 PR #2380 <span class="proj-role">（评审中，CLA 已签）</span></span><a class="proj-link" href="https://github.com/oceanbase/seekdb/pull/2380">PR 链接</a></div>
+      <div>修复重复 OR 条件下推过滤导致 HNSW 向量检索最高退化 <b>71 倍</b>问题：定位 <code>ObPushdownFilterConstructor</code> 幂等去重缺失并以 <code>same_as()</code> 计划期去重，附回归测试并响应评审修复 Runtime Filter 边界。</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>项目与工程实践</h2>
+    <div id="projects"></div>
+  </section>
+
+  <section>
+    <h2>专业技能</h2>
+    <div class="skills" id="skills"></div>
+  </section>
+</div>
+
+<script>
+const items = {
+  jiujiu: {
+    title: "大型 Spring Boot 3 开源工程源码精读与链路调试（学习实践）",
+    role: "源码学习与链路验证",
+    date: "2026.11 – 2026.12",
+    link: null,
+    tag: "非自研项目，真实学习过程",
+    stack: "Spring Boot 3 · Spring Security / Session · JPA + PostgreSQL · Redis · Flyway · WebFlux(SSE) / WebSocket · Milvus · Docker",
+    bullets: [
+      "<b>全链路断点跟踪</b>：在约 505 个 Java 类的工程里用 IDEA Debug 走通「邮箱登录（Controller→Service→Redis Session 写入时机与 Session ID 变化）→ Security 门卫 → createSession → 发消息 SSE 换线程流式输出 → <code>ChatContextBuilder</code> 组装上下文（长期记忆占位符注入、历史消息与天气/RAG 可选拼装）」。",
+      "<b>环境与模型接入实操</b>：自己在 <code>.env.local</code> 接入新大模型并重启后端验证生效（踩过 base-url 拼接重复 <code>/v1</code> 的坑）；配置火山流式 ASR 与 TTS（seed-tts-2.0）参数环境并学习语音电话调用链。",
+      "<b>源码审计与问题定位</b>：核对源码纠正过时文档描述（定位到记忆抽取由定时器加静默窗口批量执行、开关在关系档案上），推演事务 rollback-only 重试风险；熟悉断点 Suspend 策略对后端并发请求的影响。"
+    ]
+  },
+  printBackend: {
+    title: "RMW的纸间 ｜ 校园云打印工单与派单后端系统（生产级运营）",
+    role: "创始人 / 后端与全栈开发",
+    date: "2026.05 – 至今",
+    link: "https://github.com/joey08121112-web/print-shop-miniprogram",
+    linkText: "公开仓库",
+    stack: "Node.js 后端 · 云函数 · 云托管 Docker 容器（Python/JS 脚本） · 云数据库索引与事务 · Cloudflare Pages",
+    bullets: [
+      "<b>工单流转与权限分权</b>：自建覆盖下单、报价、排队、领单、异常、取消审核、配送与结算的全流程状态机（线上订单库 <b>1,600+ 真实订单</b>）；设计点位管理员 RBAC 与金额分流、转单规则，改单配置防并发覆盖。",
+      "<b>可靠性与数据一致性</b>：设计点位串行锁与超时释放防并发重复打印、订单金额服务端权威计算与价格快照、历史账本「只追加不改写」的分钱结算；文件清理策略、操作时间线与失败回滚快照保障可追溯。",
+      "<b>SQL 与性能优化</b>：订单增长后统计查询耗时 7.7–9.2s，通过 9 个复合索引、字段投影与单遍聚合消除全表扫描与新旧数据混拼；独立完成 C++ SQL 下推过滤器开源 PR（见上）。"
+    ]
+  },
+  xiaonAgent: {
+    title: "学伴小N（NOVA）｜ AI Agent 应用与受控工作流",
+    role: "产品发起与工程负责人",
+    date: "2026.10 – 至今",
+    link: "https://github.com/joey08121112-web/acc-hackathon-xiaon",
+    linkText: "GitHub 开源",
+    stack: "TypeScript · Node.js · SQLite · Function Calling / 工具校验 · RAG/知识注入 · 实时语音链路",
+    bullets: [
+      "<b>Agent 工具编排与校验</b>：设计出题/导师/评分多角色协作链路，模型输出仅作候选参数，由程序独立复算与判题器验证后才写入数据库，实现超时重试、幂等键与失败降级。",
+      "<b>向量与知识检索实践</b>：对比过 RAG 向量库与「结构化题库 + 章节知识卡注入」方案在防幻觉与成本上的取舍，落地按作答记录检索上下文的轻量方案；接入 GLM、火山 ASR/TTS 等多家模型 API。",
+      "<b>评测与回归</b>：围绕判分、记忆开关、断网重试等建立自动化测试矩阵与验收脚本，坚持模型未配置时显式降级而非伪造回复。"
+    ]
+  },
+  xiaonMulti: {
+    title: "学伴小N ｜ 实时多模态语音交互体验与评测",
+    role: "产品发起与工程负责人",
+    date: "2026.10 – 至今",
+    link: "https://github.com/joey08121112-web/acc-hackathon-xiaon",
+    linkText: "GitHub 开源",
+    stack: "火山 RTC · 双向流式 ASR/TTS · WebSocket · AudioWorklet PCM · Prompt/Context 工程",
+    bullets: [
+      "<b>流式语音体验</b>：接入 RTC 与双向流式 ASR/TTS 实现语音通话浮层，处理收音静音切换、切页停止会话与失败重连状态；用真实音频 RMS 包络驱动形象反馈，异常时明确提示不伪造回复。",
+      "<b>把主观体验变成可测标准</b>：区分「首次独立完成」与「提示下完成」，把提示次数、作答轨迹写进证据链；针对「早宣布完成/工具误用」在程序侧加校验门控。"
+    ]
+  },
+  nayanMCPShort: {
+    title: "纳言 NaYan ｜ MCP 工具与知识工作流",
+    role: "独立开发",
+    date: "2026.08 – 2026.11",
+    link: "https://github.com/joey08121112-web/nayan",
+    linkText: "早期开源快照",
+    stack: "MCP Server (JSON-RPC) · Rust / Tauri · SQLite · Obsidian 导出",
+    bullets: ["编写 7 工具 MCP Server 供多平台 Agent 调用读写本地库，设计剪贴板防误触与测试隔离，日常自用沉淀 60+ 条知识建议。"]
+  }
+};
+
+const skillsMap = {
+  nio: `<div><b>后端与组件</b>：熟悉 Java 基础与 Spring Boot 三层架构（IoC/DI、构造器注入、JPA/SQL、Security 登录链路断点调试）；有 Node.js 生产级工单系统经验；了解 Redis 缓存/会话、Docker 容器部署、消息/异步通知机制与 Git 分支协作。</div>
+  <div><b>AI 工程</b>：熟练使用 OpenAI 兼容大模型 API 与 Prompt 优化、Function Calling 与自研多 Agent 状态流编排；理解 LangGraph「状态图（State/Node/Edge）与条件路由」思想（正结合项目实践框架写法）；熟悉向量检索/RAG 与效果评测。</div>
+  <div style="font-size:7.6pt;color:#6e6e73">协作方式说明：需求、规则与验收由本人把控，代码实现与 AI 编程工具（Claude Code / Codex / ZCode）深度协同完成，本人负责代码审查、测试验证与线上排障。jiujiu 为开源工程源码精读实践，非本人独立开发。</div>`,
+  agentapp: `<div><b>Agent 与编程</b>：深度使用 Claude Code / Codex / Kimi Code（本机 Agent 会话留存数 GB）；具备 TypeScript/Node.js、Python 脚本与 Java 后端链路阅读能力，能独立完成从原型到上线的小型系统并审查 AI 代码。</div>
+  <div><b>产品与作品</b>：拥有 0→1 上线获真实用户使用的完整经历（1,600+ 订单）；自建 27 个带测试题的 Skill 技能包与 MCP Server；擅长写可交互 HTML 原型并把使用体感沉淀为可复现测试。</div>
+  <div style="font-size:7.6pt;color:#6e6e73">协作方式说明：产品定义、规则拍板与质量验收由本人负责，代码实现与 AI Agent 深度协同，测试结论均以真实运行为准。jiujiu 为开源工程源码精读实践，非本人独立开发。</div>`
+};
+
+const variants = {
+  nio: {
+    intent: "求职意向：冬季实习-AI 软件研发工程师（蔚来冬季实习生招募）",
+    projects: [items.printBackend, items.xiaonAgent, items.jiujiu],
+    skills: skillsMap.nio
+  },
+  agentapp: {
+    intent: "求职意向：Agent 开发实习生 / AI 产品与多模态交互实习",
+    projects: [items.xiaonMulti, items.jiujiu, items.xiaonAgent, items.nayanMCPShort],
+    skills: skillsMap.agentapp
+  }
+};
+
+let currentDir = 'nio';
+function renderProjects(list) {
+  return list.map(p => {
+    const linkHtml = p.link ? `<a class="proj-link" href="${p.link}">${p.linkText}</a>` : '';
+    const tagHtml = p.tag ? `<span class="study-tag">${p.tag}</span>` : '';
+    return `<div class="proj">
+      <div class="row-top"><div><span class="proj-name">${p.title}</span>${tagHtml}<span class="proj-role">｜${p.role}</span>${linkHtml}</div><span class="date">${p.date}</span></div>
+      <div class="stack">${p.stack}</div>
+      <ul>${p.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
+    </div>`;
+  }).join('');
+}
+function setDir(dir) {
+  if (!variants[dir]) dir = 'nio';
+  currentDir = dir;
+  document.getElementById('intent').textContent = variants[dir].intent;
+  document.getElementById('projects').innerHTML = renderProjects(variants[dir].projects);
+  document.getElementById('skills').innerHTML = variants[dir].skills;
+  document.querySelectorAll('.toolbar button[data-dir]').forEach(b => b.classList.toggle('active', b.dataset.dir === dir));
+}
+const params = new URLSearchParams(location.search);
+const phoneEl = document.getElementById('phone'), durEl = document.getElementById('duration');
+const savedPhone = params.get('phone') || localStorage.getItem('milo_resume_phone') || '';
+const savedDur = params.get('duration') || localStorage.getItem('milo_resume_java_duration') || '';
+if (savedPhone) phoneEl.textContent = savedPhone;
+if (savedDur) durEl.textContent = savedDur;
+function syncStyle() { phoneEl.classList.toggle('empty', phoneEl.textContent.includes('[')); durEl.classList.toggle('empty', durEl.textContent.includes('[')); }
+durEl.classList.add('empty');
+syncStyle();
+phoneEl.addEventListener('input', () => { localStorage.setItem('milo_resume_phone', phoneEl.textContent.trim()); syncStyle(); });
+durEl.addEventListener('input', () => { localStorage.setItem('milo_resume_java_duration', durEl.textContent.trim()); syncStyle(); });
+setDir(params.get('dir') || 'nio');
+</script>
+</body>
+</html>
